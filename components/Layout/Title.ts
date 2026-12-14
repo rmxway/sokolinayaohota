@@ -1,31 +1,35 @@
 import { motion } from 'framer-motion';
-import { styled } from 'styled-components';
+import { styled, css } from 'styled-components';
 
 import { defaultTheme as theme, media } from '@/theme';
 
 type TitleType = {
-	color?: keyof typeof theme.colors.solid;
-	size?: string;
+	$color?: keyof typeof theme.colors.solid;
+	$size?: string;
+	$family?: 'inter' | 'header' | 'old';
 };
 
 /**
- * @param {string} color}
- * @param {string} size}
+ * @param {string} $color keyof theme.colors.solid
+ * @param {string} $size any size, example: 1rem
+ * @param {string} $family 'inter' | 'header' | 'old'
  */
 export const Title = styled(motion.div)<TitleType>`
-	font-family: ${theme.layout.fonts.inter};
-	font-weight: 800;
-	line-height: 1;
-	font-size: ${(props) => props.size || '3rem'};
-	color: ${(props) => theme.colors.solid[props.color || 'brown']};
-	margin: 0;
+	${({ theme, $color, $size, $family = 'inter' }) => css`
+		font-family: ${theme.layout.fonts[$family]};
+		font-weight: 700;
+		line-height: 1;
+		font-size: ${$size || '3rem'};
+		color: ${theme.colors.solid[$color || 'brown']};
+		margin: 0;
 
-	span {
-		display: inline-block;
-	}
+		span {
+			display: inline-block;
+		}
 
-	${(props) => media.lessThan('lg')`
-		font-size: ${props.size || '2rem'};
+		${media.lessThan('md')`
+			font-size: ${$size || '2rem'};
+		`}
 	`}
 `;
 

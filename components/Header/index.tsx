@@ -1,19 +1,20 @@
 import { useMotionValueEvent, useScroll } from 'framer-motion';
 import { useLocation } from 'react-router';
 import { FC, useLayoutEffect, useRef, useState } from 'react';
+import { useBreakpointChange, useStore } from '@/hooks';
 
 import { Container, Grid, Title } from '@/components/Layout';
 import { ModalFormOrder } from '@/components/ModalFormOrder';
 import { ButtonUI } from '@/components/ui';
-import { useBreakpointChange, useStore } from '@/hooks';
-import bannerImage from '/assets/img/main.jpg';
-import { isMainPage } from '@/services/variable';
-import { actionChangeModal } from '@/store/actions';
-import { jsBreakpoints } from '@/theme';
-
 import { Logo } from './Logo';
 import { Navbar } from './Navbar';
+
+import { isMainPage } from '@/services/variable';
+import { actions } from '@/store/actions';
+import { jsBreakpoints } from '@/theme';
+
 import { Banner, BannerImage, Header, Wrapper } from './styled';
+import bannerImage from '/assets/img/banner.jpg';
 
 const HeaderBlock: FC = () => {
 	const [showHeader, setShowHeader] = useState(true);
@@ -26,7 +27,7 @@ const HeaderBlock: FC = () => {
 	const bannerRef = useRef<HTMLDivElement>(null);
 	const [bannerHeight, setBannerHeight] = useState(0);
 
-	const bp = useBreakpointChange();
+	const { breakpoint: bp } = useBreakpointChange();
 
 	useMotionValueEvent(scrollY, 'change', (latest) => {
 		if (
@@ -65,15 +66,6 @@ const HeaderBlock: FC = () => {
 						<Logo />
 						<Grid $align="center" $justify="space-between" $w100>
 							<Navbar />
-							<ButtonUI
-								$danger
-								$mobile
-								onClick={() =>
-									dispatch(actionChangeModal('order'))
-								}
-							>
-								Заказать
-							</ButtonUI>
 						</Grid>
 					</Container>
 				</Header>
@@ -82,28 +74,39 @@ const HeaderBlock: FC = () => {
 					<>
 						<Banner ref={bannerRef}>
 							<Container $grid $gap={40} $direction="row" $center>
-								<Title color="white">
+								<Title $color="white" $family="header">
 									Роскошные банкетные залы <br />
 									для проведения вашего мероприятия
 								</Title>
-								<Title color="primary">
+								<Title
+									as="span"
+									$color="primary"
+									$family="header"
+								>
 									в самом зеленом парке Москвы
 								</Title>
+								<ButtonUI
+									$primary
+									$icon="arrow"
+									onClick={() =>
+										dispatch(actions.changeModal('order'))
+									}
+								>
+									Забронировать столик
+								</ButtonUI>
 							</Container>
+							<BannerImage
+								className="scroll-lock-compensate"
+								src={bannerImage}
+								$height={`${bannerHeight}px`}
+							/>
 						</Banner>
-
-						<BannerImage
-							src={bannerImage}
-							alt="banner-image"
-							className="scroll-lock-compensate"
-							$height={`${bannerHeight}px`}
-						/>
 					</>
 				) : null}
 			</Wrapper>
 			<ModalFormOrder
 				show={state.modal === 'order'}
-				onClose={() => dispatch(actionChangeModal(''))}
+				onClose={() => dispatch(actions.changeModal(null))}
 			/>
 		</>
 	);

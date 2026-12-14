@@ -6,6 +6,7 @@ import { Ellipsis } from '@/components/ui/Preloader/styled';
 
 export const WrapperFetchedImage = styled.div`
 	position: relative;
+	pointer-events: none;
 
 	${Ellipsis} {
 		position: absolute;

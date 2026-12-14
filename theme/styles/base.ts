@@ -36,8 +36,12 @@ const base = css`
 
 	.main {
 		position: relative;
-		background-color: #fff;
-		z-index: 100;
+		z-index: 0;
+		background-image: linear-gradient(180deg, #00000077 0%, #fcfaf5 100px);
+	}
+
+	.padding-top {
+		padding-top: 160px;
 	}
 
 	code {

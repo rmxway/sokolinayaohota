@@ -1,17 +1,22 @@
 import { Variants } from 'framer-motion';
 import { styled } from 'styled-components';
 
-import { Container, Grid, Title } from '@/components/Layout';
-import { SliderStyle, SliderWrapper } from '@/components/Slider/styled';
+import { Container, Title } from '@/components/Layout';
 import { Ellipsis } from '@/components/ui/Preloader/styled';
 import { defaultTheme as theme } from '@/theme';
 import { media } from '@/theme/media';
 
 export const Wrapper = styled.div`
 	position: relative;
-	background-image: ${theme.colors.gradients.golden()};
-	background-color: ${theme.colors.solid.primary};
-	padding: 80px 0;
+	background-image: linear-gradient(
+		90deg,
+		#fcfaf5 0%,
+		#fcfaf5dd 39%,
+		#fcfaf599 57%,
+		#fcfaf533 80%,
+		#fcfaf500 100%
+	);
+	padding: 120px 0;
 	width: 100%;
 
 	${Ellipsis} {
@@ -24,14 +29,12 @@ export const Wrapper = styled.div`
 		color: ${theme.colors.solid.disabled};
 	}
 
-	${media.lessThan('lg')`
-		padding: 40px 0;
+	${media.lessThan('md')`
+		padding: 80px 0 400px;
+		background-image: linear-gradient(180deg, #FCFAF5 0%, #FCFAF5ee 39%, #FCFAF5aa 57%, #FCFAF522 80%, #FCFAF500 100%);
 	`}
 
 	${media.lessThan('sm')`
-		padding: 0;
-		padding-top: 40px;
-	
 		${Container} {
 			padding: 0;
 		}
@@ -45,17 +48,13 @@ export const SlideContainer = styled.div<{ $isLoaded: boolean }>`
 	width: 100%;
 	gap: 80px;
 	grid-auto-flow: column;
-	grid-template-columns: 500px 1fr;
+	grid-template-columns: 1fr 1fr;
 	opacity: ${(props) => (props.$isLoaded ? 1 : 0)};
 	transition: opacity 0.5s;
 
 	${media.lessThan('xl')`
-		grid-template-columns: 500px 1fr;
-		gap: 40px;
-	`}
-
-	${media.lessThan('lg')`
-		grid-template-columns: 400px 1fr;
+		grid-template-columns: 1.5fr 1fr;
+		grid-auto-flow: row;
 	`}
 
 	${media.lessThan('md')`
@@ -71,69 +70,39 @@ export const Info = styled.div`
 	padding-bottom: 72px;
 	min-width: 1%;
 
+	${Title} {
+		font-size: 48px;
+	}
+
 	p {
 		display: -webkit-box;
 
-		font-size: 1.35rem;
-		line-clamp: 12;
+		font-size: 24px;
+		line-height: 1.2;
+		line-clamp: 6;
+		-webkit-line-clamp: 6;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
 	}
 
-	${media.lessThan('lg')`
-		${Grid} {
-			gap: 10px;
-		}
+	${media.lessThan('md')`
+		margin-bottom: 20px;
 
 		${Title} {
-			font-size: 2.5rem;
+			font-size: 36px;
 		}
 
 		p {
+			line-clamp: 8;
 			-webkit-line-clamp: 8;
-			font-size: 1.15rem;
+			font-size: 20px;
+			line-height: 1.4;
 		}
-	`}
-
-	${media.lessThan('md')`
-		margin-bottom: 20px;
 	`}
 
 	${media.lessThan('sm')`
 		padding-left: 20px;
 		padding-right: 20px;
-	`}
-`;
-
-export const ContainerForSlider = styled.div`
-	display: block;
-	min-width: 1%;
-
-	${SliderStyle} {
-		height: 350px;
-	}
-
-	.swiper {
-		width: 100%;
-	}
-
-	.swiper-slide {
-		height: auto;
-	}
-
-	${media.lessThan('sm')`
-		${SliderStyle} {
-			height: 275px;		
-		}
-		${SliderWrapper} {
-			border-radius: 0;			
-		}
-	`}
-
-	${media.lessThan('md')`	
-		${SliderStyle} {
-			height: 400px;
-		}
 	`}
 `;
 

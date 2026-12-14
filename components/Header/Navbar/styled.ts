@@ -8,7 +8,7 @@ export const DesktopNav = styled.div`
 	display: flex;
 	align-items: center;
 	justify-items: center;
-	margin: 10px 40px 5px 0;
+	margin: 10px 0 5px 0;
 	transition: right 2s;
 	cursor: default;
 
@@ -34,7 +34,7 @@ export const BurgerButton = styled.button<{ $open: boolean }>`
 		width: 100%;
 		height: 2px;
 		border-radius: 10px;
-		background-color: ${theme.colors.solid.secondary};
+		background-color: ${theme.colors.solid.white};
 		transition: all 0.25s ease-in-out;
 		transform-origin: 50%;
 	}
@@ -118,9 +118,9 @@ export const mobileNavVariant: Variants = {
 export const Wrapper = styled(motion.div)`
 	position: fixed;
 	top: 0;
-	right: 0;
 	left: 0;
-	bottom: 0;
+	height: 100vh;
+	width: 100%;
 	background-color: #00000099;
 	backdrop-filter: blur(3px);
 	pointer-events: none;
@@ -138,49 +138,71 @@ export const wrapperVariant: Variants = {
 };
 
 export const NavbarItem = styled(motion.div)<{ $active?: boolean }>`
-	position: relative;
-	display: inline-block;
-	font-family: ${theme.layout.fonts.header};
-	font-size: 1.5rem;
-	margin-right: 10px;
-	color: ${(props) => props.theme.colors.solid.disabled};
-	text-decoration: none;
-	border-bottom: 2px solid transparent;
-	margin: 0 20px;
-	transition: color 0.2s;
-	mix-blend-mode: multiply;
+	${({ $active }) => css`
+		position: relative;
+		display: inline-block;
+		font-family: ${theme.layout.fonts.header};
+		font-size: 22px;
+		color: ${theme.colors.solid.white};
+		text-decoration: none;
+		border-bottom: 2px solid transparent;
+		padding: 0 30px;
+		transition: color 0.2s;
 
-	a {
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		z-index: 1;
-	}
+		&:after {
+			content: '';
+			height: 15px;
+			width: 1px;
+			background-color: #fff5;
+			position: absolute;
+			right: 0;
+			top: 6px;
+		}
 
-	${media.lessThan('lg')`
-		margin: 0 12px;
-	`}
+		&:last-child {
+			&:after {
+				display: none;
+			}
+			padding-right: 0;
+		}
 
-	${media.lessThan('md')`
-		font-size: 1.75rem;
-		margin-bottom: 1rem;
-	`}
+		a {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			z-index: 1;
+		}
 
-	${(props) =>
-		props.$active &&
-		css`
-			color: ${props.theme.colors.solid.secondary};
+		${
+			$active &&
+			css`
+				color: ${theme.colors.solid.primary};
+			`
+		}
+
+		&:hover {
+			color: ${theme.colors.solid.primary};
+		}
+
+		${media.lessThan('md')`
+			font-size: 1.75rem;
+			margin-bottom: 1rem;
+			color: ${theme.colors.solid.brown}77;
+
+			${
+				$active &&
+				css`
+					color: ${theme.colors.solid.brown};
+				`
+			}
+
+			&:hover {
+				color: ${theme.colors.solid.brown};
+			}
 		`}
-
-	&:hover {
-		color: ${(props) => props.theme.colors.solid.secondary};
-	}
-
-	&:last-child {
-		margin-right: 0;
-	}
+	`}
 `;
 
 export const navbarItemVariant: Variants = {

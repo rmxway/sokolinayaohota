@@ -2,12 +2,17 @@ import { FC, lazy, Suspense, useState } from 'react';
 
 import { GalleryImageType } from '@/types/types';
 import { ErrorMessage } from '@/components/ErrorMessage';
-import { Container, FetchedImage, Title } from '@/components/Layout';
+import { Container, FetchedImage, Title, Grid } from '@/components/Layout';
 import { ButtonUI, PageLoader } from '@/components/ui';
 import { prefixImages } from '@/services/constants';
 
-import { GalleryImage, Grid, Wrapper } from './styled';
+import { GalleryImage, Wrapper } from './styled';
 import { Link } from 'react-router';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Mousewheel, Autoplay } from 'swiper/modules';
+
+import 'swiper/css';
+import { useBreakpointChange } from '@/hooks';
 
 const ModalGallery = lazy(() => import('@/components/ModalGallery'));
 
@@ -19,42 +24,65 @@ type GalleryBlockProps = {
 export const GalleryBlock: FC<GalleryBlockProps> = ({ data, error }) => {
 	const [selectedId, setSelectedId] = useState<number>(1);
 	const [isOpen, setOpen] = useState(false);
-	const [suspended, setSuspended] = useState(false);
 
-	const handleShowImageInModal = (id: number) => {
+	const { isMobile } = useBreakpointChange();
+
+	const showImage = (id: number) => {
 		setSelectedId(id);
-		setOpen((prev) => !prev);
-		if (!suspended) setSuspended(true);
+		setOpen(true);
 	};
 
 	return (
 		<Wrapper>
 			<Container $grid $gap={40} $direction="row" $center>
-				<Title color="disabled">Галерея</Title>
+				<Title $color="disabled">Галерея</Title>
 
 				{data?.length ? (
 					<>
-						<Grid $gap={20}>
-							{data.map((image, idx) => (
-								<GalleryImage
-									key={image.alt}
-									className={idx === 6 ? 'big' : ''}
-									onClick={() => handleShowImageInModal(idx)}
-								>
-									<FetchedImage
-										src={`${prefixImages}${image.url}`}
-										alt={image.alt}
-										width={400}
-										height={400}
-									/>
-								</GalleryImage>
-							))}
-						</Grid>
+						{!isMobile ? (
+							<Grid $gap={20} $direction="row">
+								{data.map((image, idx) => (
+									<GalleryImage
+										key={image.alt}
+										onClick={() => showImage(idx)}
+									>
+										<FetchedImage
+											src={`${prefixImages}${image.url}`}
+											alt={image.alt}
+										/>
+									</GalleryImage>
+								))}
+							</Grid>
+						) : (
+							<Swiper
+								modules={[Mousewheel, Autoplay]}
+								spaceBetween={20}
+								slidesPerView="auto"
+								grabCursor={true}
+								speed={700}
+								autoplay={{
+									pauseOnMouseEnter: true,
+									delay: 4000,
+								}}
+								loop={true}
+							>
+								{data.map((image, idx) => (
+									<SwiperSlide key={image.alt}>
+										<GalleryImage
+											onClick={() => showImage(idx)}
+										>
+											<FetchedImage
+												src={`${prefixImages}${image.url}`}
+												alt={image.alt}
+											/>
+										</GalleryImage>
+									</SwiperSlide>
+								))}
+							</Swiper>
+						)}
 
 						<Link to="/gallery">
-							<ButtonUI $brown $mobile>
-								Больше фото
-							</ButtonUI>
+							<ButtonUI $brown>Перейти в галерию</ButtonUI>
 						</Link>
 					</>
 				) : (
@@ -62,16 +90,14 @@ export const GalleryBlock: FC<GalleryBlockProps> = ({ data, error }) => {
 				)}
 			</Container>
 
-			{suspended && (
-				<Suspense key="Gallery" fallback={<PageLoader />}>
-					<ModalGallery
-						show={isOpen}
-						onClose={() => setOpen((prev) => !prev)}
-						gallery={data || []}
-						currentId={selectedId}
-					/>
-				</Suspense>
-			)}
+			<Suspense key="Gallery" fallback={<PageLoader />}>
+				<ModalGallery
+					show={isOpen}
+					onClose={() => setOpen((prev) => !prev)}
+					gallery={data || []}
+					currentId={selectedId}
+				/>
+			</Suspense>
 		</Wrapper>
 	);
 };

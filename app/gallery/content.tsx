@@ -78,7 +78,7 @@ export function GalleryContent({ loaderData }: Route.ComponentProps) {
 	return (
 		<>
 			<WrapperGalleryPage>
-				<Container $grid $gap={40} $direction="row" $center $mt>
+				<Container $grid $gap={40} $direction="row" $center>
 					<Title as="h1">Галерея</Title>
 					<Flexbox>
 						{categories?.map(

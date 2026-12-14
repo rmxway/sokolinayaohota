@@ -23,9 +23,10 @@ const Container = styled.div<Partial<ContainerType>>`
 		$spaceBetween,
 	}) => css`
 		position: relative;
+		display: grid;
 		padding: 0 ${$noPadding ? '0' : '20px'};
 		width: 100%;
-		max-width: 1360px;
+		max-width: 1440px;
 		margin: 0 auto;
 		grid-auto-flow: ${$direction || 'column'};
 		justify-items: center;

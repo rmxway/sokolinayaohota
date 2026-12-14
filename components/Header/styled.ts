@@ -2,35 +2,26 @@ import { motion } from 'framer-motion';
 import { styled } from 'styled-components';
 
 import { Button } from '@/components/ui/Button/styled';
-import { defaultTheme as theme, media } from '@/theme';
-import { Title } from '../Layout';
+import { media } from '@/theme';
+import { Title } from '@/components/Layout';
 
 export const Wrapper = styled.div<{ $isMainPage: boolean }>`
 	position: relative;
-	display: block;
 	display: flex;
 	width: 100%;
 	flex-direction: column;
-	overflow: hidden;
-
-	${media.lessThan('md')`
-		padding-top: 88px;
-	`}
 `;
 
 export const Header = styled(motion.header)`
-	position: relative;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: 100;
 	padding: 12px 0;
-	background: linear-gradient(
-		180deg,
-		rgba(255, 255, 255, 1) 0%,
-		#fff 32.71%,
-		rgba(255, 255, 255, 0.9) 65.04%,
-		rgba(248, 248, 248, 0.98) 82.29%
-	);
 
-	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-
+	background-color: #0e0a07bb;
+	backdrop-filter: blur(4px);
 	display: flex;
 	flex-direction: row;
 	align-items: center;
@@ -41,7 +32,6 @@ export const Header = styled(motion.header)`
 		position: fixed;
 		top: 0;	
 		width: 100%;
-		box-shadow: ${theme.layout.shadow.big};
 
 		${Button} {
 			display: none;
@@ -49,36 +39,56 @@ export const Header = styled(motion.header)`
 	`}
 `;
 
-export const BannerImage = styled.img<{ $height: string }>`
+export const BannerImage = styled.img<{ $height?: string }>`
 	position: fixed;
-	top: 0;
-	left: -10px;
-	width: 110%;
-	height: ${({ $height }) => `calc(${$height} + 120px)` || '100%'};
-	object-position: center;
+	inset: 0;
+	width: 100%;
+	height: ${({ $height }) => `${$height}` || '100%'};
 	object-fit: cover;
-	z-index: -10;
-	filter: blur(4px);
+	object-position: center center;
+	z-index: -1;
 `;
 
 export const Banner = styled.div`
 	display: flex;
 	flex-direction: column;
-	color: white;
+	color: #fff;
 	justify-content: center;
 	text-align: center;
 	gap: 40px;
 	flex-wrap: nowrap;
-	min-height: 600px;
-	z-index: 2;
+	min-height: 1040px;
+	z-index: 0;
 	padding: 40px 0;
 
-	${Title} {
-		font-family: ${theme.layout.fonts.header};
+	&:before {
+		position: absolute;
+		inset: 0;
+		content: '';
+		background-image: linear-gradient(
+			180deg,
+			#060906aa 0%,
+			#060906bb 42%,
+			#060906aa 70%,
+			#06090655 100%
+		);
 	}
 
-	${media.lessThan('lg')`
-		min-height: 400px;
+	${Title} {
+		font-size: 80px;
+	}
+
+	span.${Title.styledComponentId} {
+		font-size: 48px;
+	}
+
+	${media.lessThan('md')`
+		min-height: 500px;
+		padding-top: 100px;
+
+		${Title}, span.${Title.styledComponentId} {			
+			font-size: 40px;
+		}
 	`}
 `;
 

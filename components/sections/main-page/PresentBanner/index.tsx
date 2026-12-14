@@ -4,8 +4,7 @@ import { ImageBackground } from '@/components';
 import { Container } from '@/components/Layout';
 import { ButtonUI } from '@/components/ui';
 import { useStore } from '@/hooks';
-import imageBack from '/assets/img/wrapper-text.jpg';
-import { actionChangeModal } from '@/store/actions';
+import { actions } from '@/store/actions';
 
 import { MainText, TextBlock, Wrapper } from './styled';
 
@@ -14,28 +13,27 @@ export const PresentBanner: FC = () => {
 
 	return (
 		<Wrapper>
-			<Container>
-				<TextBlock $direction="row" $gap={30} $align="center">
+			<Container $direction='row' $gap={32}>
+				<TextBlock $direction="row" $gap={24} $align="center">
 					<MainText>
-						<div>Ресторан «Соколиная охота»</div>
+						<div>Ресторан<br/>«Соколиная охота»</div>
 						это прекрасное место для комфортного отдыха даже самых
 						взыскательных гурманов в необычном и очаровательном
 						интерьере.
 					</MainText>
-					<div>
+					<p>
 						<strong>Уважаемые гости!</strong>
-						<div>Принимаем заказы на все залы!</div>
-					</div>
-					<ButtonUI
-						$danger
-						$icon="arrow"
-						onClick={() => dispatch(actionChangeModal('order'))}
-					>
-						Заказать зал
-					</ButtonUI>
+						<span>Малый банкетный зал и зал Русская Усадьба функционирует в прежнем режиме.<br />Принимаем заказы на все залы!</span>
+					</p>
 				</TextBlock>
+				<ButtonUI
+					$primary
+					onClick={() => dispatch(actions.changeModal('order'))}
+				>
+					Заказать зал
+				</ButtonUI>
 			</Container>
-			<ImageBackground image={imageBack} quality={5} />
+			<ImageBackground image="/assets/img/wrapper-text.jpg" />
 		</Wrapper>
 	);
 };

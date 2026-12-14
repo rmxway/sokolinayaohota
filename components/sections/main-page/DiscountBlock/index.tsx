@@ -8,17 +8,16 @@ import { Discount, Wrapper } from './styled';
 
 export const DiscountBlock = () => (
 	<Wrapper>
-		<Container $grid $direction="row" $gap={30} $center>
-			<Grid $align="center" $justify="center" $direction="row" $gap={20}>
-				<Title color="white">
+		<Container $grid $direction="column" $gap={10} $center>
+			<Grid $align="center" $justify="center" $direction="row">
+				<Title $color="white" $family='header'>
 					Оставьте заявку
 					<br />
 					прямо сейчас и получите
-					<br />
-					<span>дополнительную скидку</span>
+					<div>дополнительную скидку</div>
 				</Title>
 				<Discount>
-					<div>-10%</div>
+					<div>10%</div>
 				</Discount>
 			</Grid>
 			<FormOrder
@@ -26,7 +25,7 @@ export const DiscountBlock = () => (
 				fetchUrl={apiUrl('send-user-request')}
 			/>
 		</Container>
-		<ImageBackground image={imageBack} quality={50} />
+		<ImageBackground image={imageBack} />
 	</Wrapper>
 );
 export default DiscountBlock;

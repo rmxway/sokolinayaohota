@@ -1,22 +1,20 @@
 import 'swiper/css/pagination';
 
-import { LayoutGroup, motion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import { FC, memo, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { Navigation, Pagination, Thumbs } from 'swiper/modules';
 import { Swiper, SwiperProps, SwiperSlide } from 'swiper/react';
 
-import { MainSliderType } from '@/types/types';
-import { Icon } from '@/components';
+import { Advantages, Icon, ImageBackground } from '@/components';
 import { ErrorMessage } from '@/components/ErrorMessage';
 import { Container, Flexbox, Grid, Title } from '@/components/Layout';
-import { Slider } from '@/components/Slider';
 import { ButtonUI, Preloader } from '@/components/ui';
+import { HallType } from '@/types/types';
 
 import {
 	animateText,
 	animateTitle,
-	ContainerForSlider,
 	Controllers,
 	Info,
 	SlideContainer,
@@ -24,7 +22,7 @@ import {
 } from './styled';
 
 type SliderBlockProps = {
-	data: MainSliderType[] | undefined;
+	data: HallType[] | undefined;
 	error?: string;
 };
 
@@ -32,13 +30,20 @@ export const SliderBlock: FC<SliderBlockProps> = memo(({ data, error }) => {
 	const [slideIndex, setSlideIndex] = useState<number>(0);
 	const [isLoaded, setLoaded] = useState(false);
 
+	const MotionBackground = motion.create(ImageBackground);
+
 	const typesPath = data?.map((item) => item.tag);
 	const currentPath = typesPath?.[slideIndex]
 		? `/halls/${typesPath[slideIndex]}`
 		: '/halls/big-hall';
 
 	const currentImages = useMemo(
-		() => (data ? data[slideIndex].images : []),
+		() => (data && data[slideIndex].images) || [],
+		[data, slideIndex],
+	);
+
+	const currentAdvantages = useMemo(
+		() => (data ? data[slideIndex].advantages : []),
 		[data, slideIndex],
 	);
 
@@ -46,7 +51,7 @@ export const SliderBlock: FC<SliderBlockProps> = memo(({ data, error }) => {
 		speed: 200,
 		spaceBetween: 20,
 		slidesPerView: 1,
-		autoHeight: true,
+		autoHeight: false,
 		loop: true,
 		modules: [Thumbs, Pagination, Navigation],
 		pagination: {
@@ -87,39 +92,48 @@ export const SliderBlock: FC<SliderBlockProps> = memo(({ data, error }) => {
 				<SlideContainer $isLoaded={isLoaded}>
 					<Info>
 						<Swiper {...mainSwiperConfig}>
-							{data?.map(({ title, description }, index) => (
-								<SwiperSlide key={title}>
-									<Grid $direction="row" $gap={32}>
-										<LayoutGroup key={title}>
-											<Title
-												layout
-												variants={animateTitle}
-												initial="hidden"
-												animate={
-													slideIndex === index
-														? 'visible'
-														: 'hidden'
-												}
-											>
-												{title}
-											</Title>
-											<motion.p
-												layout
-												variants={animateText}
-												initial="hidden"
-												animate={
-													slideIndex === index
-														? 'visible'
-														: 'hidden'
-												}
-											>
-												{description}
-											</motion.p>
-										</LayoutGroup>
-									</Grid>
-								</SwiperSlide>
-							))}
+							{data?.map(
+								({ name: title, description }, index) => (
+									<SwiperSlide key={title}>
+										<Grid $direction="row" $gap={32}>
+											<LayoutGroup key={title}>
+												<Title
+													layout
+													variants={animateTitle}
+													initial="hidden"
+													animate={
+														slideIndex === index
+															? 'visible'
+															: 'hidden'
+													}
+												>
+													{title}
+												</Title>
+												<motion.p
+													layout
+													variants={animateText}
+													initial="hidden"
+													animate={
+														slideIndex === index
+															? 'visible'
+															: 'hidden'
+													}
+												>
+													{description &&
+														description.map((p) => (
+															<span key={p}>
+																{p} <br />
+																<br />
+															</span>
+														))}
+												</motion.p>
+											</LayoutGroup>
+										</Grid>
+									</SwiperSlide>
+								),
+							)}
 						</Swiper>
+						<Advantages items={currentAdvantages} />
 						<Controllers>
 							<Flexbox>
 								<Icon
@@ -145,20 +159,18 @@ export const SliderBlock: FC<SliderBlockProps> = memo(({ data, error }) => {
 							</Link>
 						</Controllers>
 					</Info>
-
-					{isLoaded && (
-						<ContainerForSlider>
-							<Slider
-								key={currentPath}
-								images={currentImages}
-								controls
-								thumbs
-								countThumbsPerView={5}
-							/>
-						</ContainerForSlider>
-					)}
 				</SlideContainer>
 			</Container>
+			<AnimatePresence>
+				{currentImages[0].id && (
+					<MotionBackground
+						initial={{ opacity: 0, transition: { duration: 1 } }}
+						animate={{ opacity: 1, transition: { duration: 1.3 } }}
+						exit={{ opacity: 0, transition: { duration: 1.3 } }}
+						image={currentImages[0].url}
+					/>
+				)}
+			</AnimatePresence>
 		</Wrapper>
 	);
 });

@@ -8,7 +8,7 @@ export const Wrapper = styled.div`
 	text-align: center;
 	align-items: center;
 	height: auto;
-	padding: 80px 0;
+	padding: 120px 0;
 	width: 100%;
 
 	&:before {
@@ -21,8 +21,8 @@ export const Wrapper = styled.div`
 		left: 0;
 	}
 
-	${media.lessThan('lg')`
-		padding: 40px 0;
+	${media.lessThan('md')`
+		padding: 80px 0;
 	`}
 `;
 
