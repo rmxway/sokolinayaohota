@@ -9,7 +9,6 @@
       "args": [
         "-y",
         "figma-developer-mcp",
-        "--figma-api-key=figd_fVzWoN2BRYyUP2-7Dv-dJLeq6ZU5wfYmxTgR16or",
         "--stdio"
       ]
     },
