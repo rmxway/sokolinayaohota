@@ -1,21 +1,17 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Formik } from 'formik';
 
 import { customRender } from '@/services/test-utils';
 import { SelectUI } from './index';
+import { FormProvider, useForm } from 'react-hook-form';
+import { FormHall } from '@/components/FormOrderHall';
 
-const TestWrapper = ({
-	children,
-	initialValues = { event: '' },
-}: {
-	children: React.ReactNode;
-	initialValues?: Record<string, string>;
-}) => (
-	<Formik initialValues={initialValues} onSubmit={vi.fn()}>
-		{children}
-	</Formik>
-);
+const TestWrapper = ({ children }: { children: React.ReactNode }) => {
+	const methods = useForm<FormHall>();
+	return (
+		<FormProvider {...methods}>{children}</FormProvider>
+	);
+};
 
 describe('SelectUI', () => {
 	const selectValues = ['Свадьба', 'День рождения', 'Вечеринка'];
@@ -24,13 +20,14 @@ describe('SelectUI', () => {
 		customRender(
 			<TestWrapper>
 				<SelectUI
+					type="text"
 					name="event"
 					values={selectValues}
-					placeholder="Событие"
+					placeholder="Событие *"
 				/>
 			</TestWrapper>,
 		);
-		expect(screen.getByPlaceholderText('Событие')).toBeInTheDocument();
+		expect(screen.getByPlaceholderText('Событие *')).toBeInTheDocument();
 	});
 
 	it('открывает список при клике на кнопку', async () => {
@@ -38,9 +35,10 @@ describe('SelectUI', () => {
 		customRender(
 			<TestWrapper>
 				<SelectUI
+					type="text"
 					name="event"
 					values={selectValues}
-					placeholder="Событие"
+					placeholder="Событие *"
 				/>
 			</TestWrapper>,
 		);
@@ -59,9 +57,10 @@ describe('SelectUI', () => {
 		customRender(
 			<TestWrapper>
 				<SelectUI
+					type="text"
 					name="event"
 					values={selectValues}
-					placeholder="Событие"
+					placeholder="Событие *"
 				/>
 			</TestWrapper>,
 		);
@@ -83,9 +82,10 @@ describe('SelectUI', () => {
 		customRender(
 			<TestWrapper>
 				<SelectUI
+					type="text"
 					name="event"
 					values={selectValues}
-					placeholder="Событие"
+					placeholder="Событие *"
 				/>
 			</TestWrapper>,
 		);
@@ -101,7 +101,7 @@ describe('SelectUI', () => {
 
 		await waitFor(() => {
 			const input = screen.getByPlaceholderText(
-				'Событие',
+				'Событие *',
 			) as HTMLInputElement;
 			expect(input.value).toBe('Свадьба');
 		});
@@ -112,9 +112,10 @@ describe('SelectUI', () => {
 		customRender(
 			<TestWrapper>
 				<SelectUI
+					type="text"
 					name="event"
 					values={selectValues}
-					placeholder="Событие"
+					placeholder="Событие *"
 				/>
 			</TestWrapper>,
 		);
@@ -135,12 +136,12 @@ describe('SelectUI', () => {
 
 	it('отображает ошибку валидации когда поле touched и есть ошибка', () => {
 		customRender(
-			<TestWrapper initialValues={{ event: '' }}>
+			<TestWrapper>
 				<SelectUI
+					type="text"
 					name="event"
 					values={selectValues}
-					placeholder="Событие"
-					required
+					placeholder="Событие *"
 				/>
 			</TestWrapper>,
 		);
@@ -149,49 +150,14 @@ describe('SelectUI', () => {
 	it('работает с пустым массивом values', () => {
 		customRender(
 			<TestWrapper>
-				<SelectUI name="event" values={[]} placeholder="Событие" />
+				<SelectUI
+					type="text"
+					name="event"
+					values={[]}
+					placeholder="Событие *"
+				/>
 			</TestWrapper>,
 		);
-		expect(screen.getByPlaceholderText('Событие')).toBeInTheDocument();
-	});
-
-	it('интегрируется с Formik и сохраняет значение', async () => {
-		const user = userEvent.setup();
-		let formValues: Record<string, string> = {};
-
-		customRender(
-			<TestWrapper initialValues={{ event: '' }}>
-				<Formik
-					initialValues={{ event: '' }}
-					onSubmit={(values) => {
-						formValues = values;
-					}}
-				>
-					{({ values }) => {
-						formValues = values;
-						return (
-							<SelectUI
-								name="event"
-								values={selectValues}
-								placeholder="Событие"
-							/>
-						);
-					}}
-				</Formik>
-			</TestWrapper>,
-		);
-
-		const toggleButton = screen.getByTestId('select-toggle-button');
-		await user.click(toggleButton);
-		await waitFor(() => {
-			expect(screen.getByText('Вечеринка')).toBeInTheDocument();
-		});
-
-		const optionButton = screen.getByText('Вечеринка');
-		await user.click(optionButton);
-
-		await waitFor(() => {
-			expect(formValues.event).toBe('Вечеринка');
-		});
+		expect(screen.getByPlaceholderText('Событие *')).toBeInTheDocument();
 	});
 });

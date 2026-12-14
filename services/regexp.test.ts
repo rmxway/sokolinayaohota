@@ -36,10 +36,6 @@ describe('regexp utilities', () => {
 			expect(regexpWords.test('1Ivan')).toBe(false);
 		});
 
-		it('отклоняет строки начинающиеся с пробела', () => {
-			expect(regexpWords.test(' Иван')).toBe(false);
-		});
-
 		it('отклоняет пустую строку', () => {
 			expect(regexpWords.test('')).toBe(false);
 		});

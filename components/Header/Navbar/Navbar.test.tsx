@@ -32,7 +32,7 @@ describe('Navbar', () => {
 	it('рендерится с десктопной навигацией', () => {
 		renderNavbar('/');
 		expect(screen.getByText('Главная')).toBeInTheDocument();
-		expect(screen.getByText('Залы')).toBeInTheDocument();
+		expect(screen.getByText('Банкетные залы')).toBeInTheDocument();
 		expect(screen.getByText('Галерея')).toBeInTheDocument();
 	});
 
@@ -105,7 +105,7 @@ describe('Navbar', () => {
 
 	it('определяет активную ссылку для страницы залов', () => {
 		renderNavbar('/halls/big-hall');
-		const hallsLink = screen.getByText('Залы');
+		const hallsLink = screen.getByText('Банкетные залы');
 		expect(hallsLink).toBeInTheDocument();
 	});
 
@@ -126,7 +126,7 @@ describe('Navbar', () => {
 		const utils = within(mobileNav);
 
 		expect(utils.getByText('Главная')).toBeInTheDocument();
-		expect(utils.getByText('Залы')).toBeInTheDocument();
+		expect(utils.getByText('Банкетные залы')).toBeInTheDocument();
 		expect(utils.getByText('Галерея')).toBeInTheDocument();
 	});
 
