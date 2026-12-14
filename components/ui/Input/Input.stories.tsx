@@ -43,7 +43,10 @@ export const DangerWithError: Input = {
 		...Simple.args,
 		name: 'danger',
 		danger: true,
-		error: 'Something went wrong',
+		error: {
+			type: 'required',
+			message: 'Something went wrong',
+		},
 		icon: 'error',
 	},
 };

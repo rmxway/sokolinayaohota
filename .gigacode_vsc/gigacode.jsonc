@@ -1,0 +1,32 @@
+{
+  "$schema": "https://app.tmp_not_exist_for_test.ru/config.json",
+  "commit_message": {
+    "prompt": "Write a single short sentence in English. Start with capital letter. Use conventional commits: type(scope): Description. One line only, max 80 characters. No lists, no bullet points, no details. Example: feat(nav): Add mobile menu toggle"
+  },
+  "mcpServers": {
+    "Figma": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "figma-developer-mcp",
+        "--stdio"
+      ]
+    },
+    "GitHub": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {}
+    },
+    "SequentialThinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
+      "env": {}
+    }
+  }
+}

@@ -8,7 +8,7 @@ export const WrapperGalleryPage = styled.div`
 	width: 100%;
 
 	.gallery-grid {
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(4, 1fr);
 		width: 100%;
 
 		${GalleryImage} {
@@ -17,29 +17,30 @@ export const WrapperGalleryPage = styled.div`
 		}
 
 		${media.lessThan('lg')`
+			grid-template-columns: repeat(3, 1fr);
+
 			${GalleryImage} {
 				height: 200px;			
 			}
 		`}
 
 		${media.lessThan('md')`
-			${GalleryImage} {
-				height: 140px;			
-			}
+			grid-template-columns: repeat(2, 1fr);
 		`}
 
-		${media.lessThan('sm')`
-            grid-template-columns: repeat(2, 1fr);
+		${media.lessThan('xs')`
+			grid-template-columns: 1fr;
 			gap: 12px;
         `}
 	}
 `;
 
 export const CategoryButton = styled.button<{ $active: boolean }>`
-	font-size: 1.25rem;
-	color: ${(props) =>
-		!props.$active
-			? theme.colors.solid.disabled
+	font-size: 20px;
+	font-family: ${theme.layout.fonts.inter};
+	color: ${({$active}) =>
+		!$active
+			? theme.colors.gray.$5
 			: theme.colors.solid.secondary};
 	cursor: pointer;
 	transition: all 0.2s;

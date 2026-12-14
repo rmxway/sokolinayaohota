@@ -1,4 +1,3 @@
-import { Formik } from 'formik';
 import { memo, useState } from 'react';
 
 import { Grid } from '@/components/Layout';
@@ -9,16 +8,18 @@ import { fadeInOut } from '@/theme/styles/motionAnimations';
 
 import { FinalText, FormStyled } from './styled';
 import { validationSchema } from './validationSchema';
+import { FormProvider, SubmitHandler, useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
 
 type FormOrderProps = {
 	fetchUrl?: string;
 	name: string;
 };
 
-interface FormHall {
+export interface FormHall {
 	name: string;
 	phone: string;
-	email: string;
+	email?: string;
 	event: string;
 	date: string;
 	countPeople: string;
@@ -30,187 +31,119 @@ export interface DataHall extends FormHall {
 
 export const FormOrderHall = memo(
 	({ fetchUrl, name }: FormOrderProps) => {
+		const methods = useForm<FormHall>({
+			resolver: yupResolver(validationSchema),
+			mode: 'all',
+		});
+		const {
+			register,
+			handleSubmit,
+			formState: { errors, isSubmitSuccessful, isSubmitting, isValid },
+		} = methods;
 		const [error, setError] = useState('');
-		const [isComplete, setIsComplete] = useState(false);
 
-		const onSubmit = async (values: FormHall) => {
-			const { phone } = values;
+		const onSubmit: SubmitHandler<FormHall> = async (data) => {
+			const { phone } = data;
 
-			const data: DataHall = {
-				...values,
+			const newData: DataHall = {
+				...data,
 				phone: phone.replace(regexpFilterNumber, ''),
 				hall: name,
 			};
 
 			try {
 				if (fetchUrl) {
-					const resp = fetch(fetchUrl, {
+					const resp = await fetch(fetchUrl, {
 						method: 'POST',
 						headers: {
 							'Content-Type': 'application/json',
 						},
-						body: JSON.stringify(data),
+						body: JSON.stringify(newData),
 					});
 
-					await resp.then((res) => {
-						if (!res.ok) setError(res.statusText);
-					});
+					if (!resp.ok) {
+						throw new Error('Данные не были отправлены. Error: ' + resp.status);
+					}
 				}
 			} catch (e) {
 				setError((e as Error).message);
-			} finally {
-				setIsComplete((prev) => !prev);
 			}
 		};
 
-		const initialValues = {
-			name: '',
-			phone: '',
-			email: '',
-			event: '',
-			date: '',
-			countPeople: '',
-		};
-
 		return (
-			<Formik
-				{...{ initialValues, onSubmit, validationSchema }}
-				validateOnMount
-			>
-				{({
-					errors,
-					touched,
-					values,
-					handleBlur,
-					handleChange,
-					handleSubmit,
-					isValid,
-					isSubmitting,
-				}) => (
-					<FormStyled
-						onSubmit={handleSubmit}
-						$fetching={isSubmitting}
-						name={name}
+			<FormProvider {...methods}>
+				<FormStyled
+					onSubmit={handleSubmit(onSubmit)}
+					$fetching={isSubmitting}
+					name={name}
+				>
+					<Grid
+						$direction="row"
+						$gap={30}
+						variants={fadeInOut}
+						animate={isSubmitSuccessful ? 'start' : 'end'}
 					>
-						<Grid
-							$direction="row"
-							$gap={20}
-							variants={fadeInOut}
-							animate={isComplete ? 'start' : 'end'}
-						>
-							<InputUI
-								type="text"
-								id="name"
-								name="name"
-								error={
-									touched.name && errors.name
-										? errors.name
-										: null
-								}
-								placeholder="Имя *"
-								onChange={handleChange}
-								onBlur={handleBlur}
-								value={values.name}
-							/>
-							<InputUI
-								type="text"
-								id="phone"
-								name="phone"
-								icon="phone"
-								error={
-									touched.phone && errors.phone
-										? errors.phone
-										: null
-								}
-								placeholder="Телефон *"
-								onChange={handleChange}
-								onBlur={handleBlur}
-								value={values.phone}
-							/>
-							<InputUI
-								type="text"
-								id="email"
-								name="email"
-								icon="mail"
-								error={
-									touched.email && errors.email
-										? errors.email
-										: null
-								}
-								placeholder="Электронная почта"
-								onChange={handleChange}
-								onBlur={handleBlur}
-								value={values.email}
-							/>
-							<SelectUI
-								type="text"
-								id="event"
-								name="event"
-								values={[
-									'Свадьба',
-									'День рождения',
-									'Вечеринка',
-								]}
-								placeholder="Событие *"
-							/>
-							<InputUI
-								type="text"
-								id="date"
-								name="date"
-								icon="time"
-								error={
-									touched.date && errors.date
-										? errors.date
-										: null
-								}
-								placeholder="Дата *"
-								onChange={handleChange}
-								onBlur={handleBlur}
-								value={values.date}
-							/>
-							<InputUI
-								type="text"
-								id="countPeople"
-								name="countPeople"
-								icon="star"
-								error={
-									touched.countPeople && errors.countPeople
-										? errors.countPeople
-										: null
-								}
-								placeholder="Кол-во гостей *"
-								onChange={handleChange}
-								onBlur={handleBlur}
-								value={values.countPeople}
-							/>
-						</Grid>
-						{!isComplete ? (
-							<>
-								<br />
-								<p>* Обязательное поле</p>
-								<ButtonUI
-									$danger
-									$w100
-									$icon="arrow"
-									type="submit"
-									disabled={!isValid}
-								>
-									Отправить
-								</ButtonUI>
-							</>
-						) : (
-							<FinalText
-								variants={fadeInOut}
-								initial="start"
-								animate={isComplete ? 'end' : 'start'}
-								$valid={!!error}
+						<InputUI
+							type="text"
+							placeholder="Имя *"
+							{...register('name')}
+							error={errors.name}
+						/>
+						<InputUI
+							type="text"
+							placeholder="Телефон *"
+							{...register('phone')}
+							error={errors.phone}
+						/>
+						<InputUI
+							type="text"
+							placeholder="Электронная почта"
+							{...register('email')}
+							error={errors.email}
+						/>
+						<SelectUI
+							type="text"
+							name="event"
+							values={['Свадьба', 'День рождения', 'Вечеринка']}
+							placeholder="Событие *"
+						/>
+						<InputUI
+							type="text"
+							placeholder="Дата *"
+							{...register('date')}
+						/>
+						<InputUI
+							type="text"
+							placeholder="Кол-во гостей *"
+							{...register('countPeople')}
+						/>
+					</Grid>
+					{!isSubmitSuccessful ? (
+						<>
+							<br />
+							<p>* Обязательное поле</p>
+							<ButtonUI
+								$primary
+								$w100
+								$icon="arrow"
+								type="submit"
+								disabled={!isValid || isSubmitting}
 							>
-								{error || <>Тестовый заказ принят.</>}
-							</FinalText>
-						)}
-					</FormStyled>
-				)}
-			</Formik>
+								Отправить
+							</ButtonUI>
+						</>
+					) : (
+						<FinalText
+							variants={fadeInOut}
+							initial="start"
+							animate={isSubmitSuccessful ? 'end' : 'start'}
+							$valid={!!error}
+						>
+							{error || <>Тестовый заказ принят.</>}
+						</FinalText>
+					)}
+				</FormStyled>
+			</FormProvider>
 		);
 	},
 	(prev, next) => prev.name == next.name,

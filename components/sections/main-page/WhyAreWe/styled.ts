@@ -9,34 +9,32 @@ export const Wrapper = styled.div`
 	display: flex;
 	text-align: center;
 	align-items: center;
-	padding-top: 80px;
+	padding: 120px 0;
 
 	.grid {
 		grid-template-columns: 1fr 1fr 1fr 1fr;
 	}
 
-	img {
-		min-height: 900px;
-		object-position: center;
-	}
-
 	${media.lessThan('lg')`
-		padding-top: 40px;
-
 		.grid {
 			grid-auto-flow: row;
-			gap: 12px;
 			grid-template-columns: 1fr 1fr;
 		}
 	`}
 
 	${media.lessThan('md')`
+		padding: 80px 0;
+
+		.grid {
+			gap: 20px;
+		}
+
 		img {
 			min-height: 100%;
 		}
 	`}
 
-	${media.lessThan('xxs')`
+	${media.lessThan('xs')`
 		.grid {
 			grid-template-columns: 1fr;
 		}
@@ -45,10 +43,11 @@ export const Wrapper = styled.div`
 
 export const ItemDescription = styled.div`
 	color: ${theme.colors.solid.brown}cc;
-	font-size: 1.25rem;
+	flex-grow: 1;
 	line-height: 1.3;
 	font-weight: 400;
 	text-align: center;
+	font-size: 22px;
 
 	p {
 		display: block;
@@ -63,30 +62,35 @@ export const ItemDescription = styled.div`
 	}
 
 	${media.lessThan('md')`
-		font-size: 1rem;	
+		font-size: 18px;
+		line-height: 1.1;
 	`}
 `;
 
 export const Item = styled.div`
 	min-height: 200px;
 	width: 100%;
-	background-image: ${theme.colors.gradients.light('180deg')};
 	background-color: #fff;
 	border-radius: ${theme.radius.block};
 	border: 1px solid ${theme.colors.gray.$2};
 	padding: 40px 24px;
-	display: grid;
+	display: flex;
 	justify-items: center;
-	grid-auto-rows: max-content;
-	gap: 32px;
+	flex-direction: column;
+	align-items: center;
 	transition: box-shadow 0.2s;
 
 	& > div:not([class]) {
-		font-family: ${theme.layout.fonts.header};
-		font-size: 1.5rem;
-		font-weight: 600;
-		height: max-content;
-		line-height: 0.9;
+		font-family: ${theme.layout.fonts.inter};
+		font-size: 20px;
+		font-weight: 700;
+		flex-basis: 50px;
+		display: flex;
+		align-items: center;
+		margin: 24px 0;
+
+		vertical-align: middle;
+		line-height: 1;
 		text-transform: uppercase;
 		color: ${theme.colors.solid.brown};
 	}
@@ -97,31 +101,34 @@ export const Item = styled.div`
 	}
 
 	${media.lessThan('md')`
-		gap: 20px;
-		padding: 20px;
+		& > div:not([class]) {
+			font-size: 16px;
+			flex-basis: 30px;
+		}
+		
 	`}
 `;
 
 export const IconWrapper = styled.div`
-	width: 100px;
-	height: 100px;
+	width: 110px;
+	height: 110px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	border-radius: 50%;
-	background-color: ${theme.colors.gray.$2};
+	background-image: ${theme.colors.gradients.brown('180deg')};
+	background-color: ${theme.colors.solid.brown};
 
 	.icofont {
-		color: ${theme.colors.solid.brown};
+		color: ${theme.colors.solid.primary};
 		font-size: 2.5rem;
 	}
 
 	${media.lessThan('md')`
-		width: 72px;
-		height: 72px;
+		width: 80px;
+		height: 80px;
 
 		.icofont {
-			color: ${theme.colors.solid.secondary};
 			font-size: 2rem;
 		}
 	`}

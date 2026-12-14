@@ -8,9 +8,10 @@
 		"React Router 7 (framework mode)",
 		"TypeScript",
 		"styled-components",
+		"Framer Motion",
+		"React Hook Form",
 		"Storybook",
 		"React Testing Library",
-		"Framer Motion",
 		"Vitest",
 		"ESLint",
 		"Prettier"

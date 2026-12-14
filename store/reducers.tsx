@@ -6,18 +6,24 @@ import {
 	useReducer,
 } from 'react';
 
-import { CHANGE_MODAL, CHANGE_TOP_PANEL } from './actions';
+import { CHANGE_MODAL, CHANGE_TOP_PANEL, actions } from './actions';
+
+export type ModalState = 'order' | null;
 
 export type InitialStateType = {
-	modal: string | null;
+	modal: ModalState;
 	topPanel: string;
 	year: number;
 };
 
-export type DispatchType = React.Dispatch<{ type: string; payload: string }>;
+type ActionTypes = ReturnType<
+	typeof actions.changeModal | typeof actions.changeTopPanel
+>;
+
+export type DispatchType = React.Dispatch<ActionTypes>;
 
 export const initialState = {
-	modal: '',
+	modal: null,
 	topPanel: '',
 	year: new Date().getFullYear(),
 };
@@ -32,10 +38,7 @@ export const AppContext = createContext<InitialContextType>({
 	dispatch: () => null,
 });
 
-export const reducer = (
-	state: InitialStateType,
-	action: { type: string; payload: string },
-) => {
+export const reducer = (state: InitialStateType, action: ActionTypes) => {
 	switch (action.type) {
 		case CHANGE_MODAL:
 			return {

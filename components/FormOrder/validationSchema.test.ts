@@ -24,7 +24,7 @@ describe('FormOrder validationSchema', () => {
 		it('валидирует что имя содержит только буквы', async () => {
 			await expect(
 				validationSchema.validateAt('name', { name: 'Иван123' }),
-			).rejects.toThrow('Не используйте цифры');
+			).rejects.toThrow('Имя должно быть корректным');
 		});
 
 		it('принимает валидное имя', async () => {
@@ -94,7 +94,7 @@ describe('FormOrder validationSchema', () => {
 				validationSchema.validateAt('email', {
 					email: 'неправильный-email',
 				}),
-			).rejects.toThrow('Неправильный email');
+			).rejects.toThrow('Email должен быть корректным');
 		});
 
 		it('принимает валидный email', async () => {

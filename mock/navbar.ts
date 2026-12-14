@@ -5,7 +5,7 @@ export const navbarItems = [
 		name: 'home',
 	},
 	{
-		title: 'Залы',
+		title: 'Банкетные залы',
 		url: '/halls/big-hall',
 		name: 'halls',
 	},

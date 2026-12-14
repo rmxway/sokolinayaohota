@@ -1,6 +1,6 @@
 import * as Yup from 'yup';
 
-import { regexpNumber, regexpWords } from '@/services/regexp';
+import { regexpNumber, regexpWords, regexpEmail } from '@/services/regexp';
 
 export const validationSchema = Yup.object().shape({
 	name: Yup.string()
@@ -8,10 +8,9 @@ export const validationSchema = Yup.object().shape({
 		.min(4, 'Очень короткое имя')
 		.max(25, 'Должно быть не больше 25 символов')
 		.matches(regexpWords, {
-			message: 'Не используйте цифры',
+			message: 'Имя должно быть корректным',
 			excludeEmptyString: true,
 		}),
-	email: Yup.string().email('Неправильный email'),
 	phone: Yup.string()
 		.required('Обязательно для заполнения')
 		.matches(regexpNumber, {
@@ -19,6 +18,10 @@ export const validationSchema = Yup.object().shape({
 			excludeEmptyString: true,
 		})
 		.trim(),
+	email: Yup.string().trim().matches(regexpEmail, {
+		message: 'Email должен быть корректным',
+		excludeEmptyString: true,
+	}),
 });
 
 export default validationSchema;

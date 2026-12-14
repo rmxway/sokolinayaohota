@@ -16,7 +16,7 @@ type Props = {
 export const Questions: FC<Props> = ({ data, error }) => (
 	<Wrapper>
 		<Container $grid $direction="row" $gap={40}>
-			<Title color="disabled">Частые вопросы</Title>
+			<Title $color="disabled">Частые вопросы</Title>
 			{data?.length ? (
 				<Flexbox $direction="column">
 					{data.map((question) => (
@@ -32,7 +32,7 @@ export const Questions: FC<Props> = ({ data, error }) => (
 				<ErrorMessage message={error} />
 			)}
 		</Container>
-		<ImageBackground image={imageBack} quality={20} />
+		<ImageBackground image={imageBack} />
 	</Wrapper>
 );
 

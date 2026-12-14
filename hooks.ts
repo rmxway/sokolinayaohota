@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 
 import { AppContext, DispatchType, InitialStateType } from '@/store/reducers';
 
@@ -58,20 +58,65 @@ export const useScrollLock = (locked: boolean) => {
 	}, [locked]);
 };
 
-export const useBreakpointChange = () => {
+/**
+ * @argument breakpointMobile ('lg' | 'md' и т.д.) Устанавливает брейкпоинт ниже которого isMobile будет true. По умолчанию 'lg'.
+ * @return isMobile (boolean)
+ * @return breakpoint (string) Возвращает название экрана в зависимости от ширины окна
+ */
+export const useBreakpointChange = (
+	breakpointMobile: BreakpointName = 'lg',
+) => {
 	const [breakpoint, setBreakpoint] = useState<BreakpointName>('lg');
+	const [isMobile, setIsMobile] = useState<boolean>();
+
+	const prevBreakpointRef = useRef<BreakpointName>(breakpoint);
+	const prevIsMobileRef = useRef<boolean>(isMobile);
+	const rafRef = useRef<number>(0);
+
 	useEffect(() => {
+		const bp = Object.entries(jsBreakpoints);
+
 		const resize = () => {
 			const width = window.innerWidth;
-			Object.entries(jsBreakpoints).forEach(([key, val]) => {
-				if (+val >= width) {
-					setBreakpoint(key as BreakpointName);
+
+			if (rafRef.current) {
+				cancelAnimationFrame(rafRef.current);
+			}
+
+			rafRef.current = requestAnimationFrame(() => {
+				let newBreakpoint: BreakpointName = 'lg';
+				let newIsMobile: boolean = false;
+
+				for (const [key, val] of bp) {
+					if (Number(val) >= width) {
+						newBreakpoint = key as BreakpointName;
+						newIsMobile =
+							width <= Number(jsBreakpoints[breakpointMobile]);
+					}
+				}
+
+				if (newBreakpoint !== prevBreakpointRef.current) {
+					prevBreakpointRef.current = newBreakpoint;
+					setBreakpoint(newBreakpoint);
+				}
+
+				if (newIsMobile !== prevIsMobileRef.current) {
+					prevIsMobileRef.current = newIsMobile;
+					setIsMobile(newIsMobile);
 				}
 			});
 		};
-		window.addEventListener('resize', resize);
 
-		return () => window.removeEventListener('resize', resize);
-	}, []);
-	return breakpoint;
+		window.addEventListener('resize', resize);
+		resize();
+
+		return () => {
+			window.removeEventListener('resize', resize);
+			if (rafRef.current) {
+				cancelAnimationFrame(rafRef.current);
+			}
+		};
+	}, [breakpointMobile]);
+
+	return { breakpoint, isMobile };
 };

@@ -19,3 +19,6 @@ package-lock.json
 # Generated / assets (optional — remove if you want to format these)
 public/assets/
 src/assets/
+
+# GigaCode config (trailing commas cause jsonc(519) errors in VS Code)
+.gigacode_vsc/gigacode.jsonc

@@ -1,0 +1,6 @@
+# Локальное состояние сессий
+agent-manager.json
+
+# Git worktrees
+worktrees/
+plans/

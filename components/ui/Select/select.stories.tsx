@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Formik } from 'formik';
-
 import { SelectUI } from '@/components/ui/Select';
+import { FormProvider, useForm } from 'react-hook-form';
+import { FormHall } from '@/components/FormOrderHall';
 
 const meta: Meta<typeof SelectUI> = {
 	title: 'Select',
@@ -29,14 +29,13 @@ export const Default: Select = {
 		),
 	],
 	render: () => (
-		<Formik initialValues={{ event: '' }} onSubmit={() => undefined}>
+		<FormProvider {...useForm<FormHall>()}>
 			<SelectUI
 				type="text"
-				id="event"
 				name="event"
 				values={['Свадьба', 'День рождения', 'Вечеринка']}
 				placeholder="Событие *"
 			/>
-		</Formik>
+		</FormProvider>
 	),
 };

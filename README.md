@@ -1,5 +1,10 @@
 # 🦅 Sokolinaya Ohota
 
+Вариант сайта ресторана на React Router. Главная страница в виде лендинга, залы с описанием и бронированием, галерея, контакты.
+
+## 🎨 Макет
+**Макет главной страницы в Figma:** [можно посмотреть тут](https://www.figma.com/design/lH4VK5IFHUdqUjyNxoyKth/Sokohota?node-id=3402-156&t=KjQ0BNz0M3AIlzyH-1)
+
 ## 🛠 Стек
 
 - **React** 19
@@ -15,13 +20,13 @@
 
 ## 📋 Требования
 
-- Node.js 23+
+- Node.js 24+
 - Yarn 1.22
 
 ## 🚀 Установка
 
 ```bash
-yarn
+yarn install
 ```
 
 ## 📜 Скрипты
@@ -38,7 +43,7 @@ yarn
 | `yarn icofont`         | 🎨 Сборка шрифта иконок (Fantasticon)    |
 | `yarn storybook`       | 📚 Запуск Storybook локально             |
 | `yarn bs`              | 📦 Сборка Storybook для деплоя           |
-| `yarn test`            | 🧪 Запуск тестов (Jest)                  |
+| `yarn test`            | 🧪 Запуск тестов.                        |
 | `yarn test:watch`      | 👀 Запуск тестов в watch режиме          |
 
 ## 🧪 Тестирование
@@ -61,8 +66,9 @@ yarn test:watch
 
 ## 📚 Storybook
 
-- **Локально:** `yarn storybook` — доступен по [http://localhost:4006](http://localhost:4006).
-- **Деплой:** Сборка доступна по адресу: [https://rmxway.github.io/sokolinayaohota/](https://rmxway.github.io/sokolinayaohota/)
+- **Локально:** `yarn storybook`
+- **Сборка** `yarn bs`
+- **Деплой на Github Pages:** [https://rmxway.github.io/sokolinayaohota/](https://rmxway.github.io/sokolinayaohota/)
 
 ## 📁 Структура проекта
 

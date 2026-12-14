@@ -309,7 +309,7 @@ describe('FormOrderHall', () => {
 
 		await waitFor(
 			() => {
-				expect(screen.getByText(/bad request/i)).toBeInTheDocument();
+				expect(screen.getByText(/Данные не были отправлены./i)).toBeInTheDocument();
 			},
 			{ timeout: 3000 },
 		);

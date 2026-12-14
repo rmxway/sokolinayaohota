@@ -103,7 +103,7 @@ export const Slider: FC<SliderProps> = memo(
 						>
 							<Icon icon="no-photo" size={55} color="disabled" />
 							<br />
-							<Title color="disabled" size="24px">
+							<Title $color="disabled" $size="24px">
 								Фотографии временно не доступны
 							</Title>
 						</Flexbox>

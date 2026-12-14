@@ -5,6 +5,7 @@ import {
 	Outlet,
 	Scripts,
 	ScrollRestoration,
+	useLocation,
 } from 'react-router';
 
 import type { Route } from './+types/root';
@@ -64,12 +65,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+	const { pathname } = useLocation();
+	const isMainPage = pathname === '/';
+	const className = `main${!isMainPage ? ' padding-top' : ''}`;
+
 	return (
 		<AppProvider>
 			<ThemeProvider theme={defaultTheme}>
 				<GlobalStyles />
 				<HeaderBlock />
-				<Flexbox $direction="column" $w100 $noWrap className="main">
+				<Flexbox $direction="column" $w100 $noWrap {...{ className }}>
 					<Outlet />
 				</Flexbox>
 				<FooterBlock />

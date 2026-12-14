@@ -1,9 +1,8 @@
-import 'swiper/css';
-
 import { motion, Variants } from 'framer-motion';
-import { styled, css } from 'styled-components';
+import { styled } from 'styled-components';
 
 import { WrapperFetchedImage } from '@/components/Layout/FetchedImage';
+import { Grid, Container } from '@/components/Layout';
 import { defaultTheme as theme } from '@/theme/defaultTheme';
 import { media } from '@/theme/media';
 
@@ -12,31 +11,43 @@ export const Wrapper = styled.div`
 	width: 100%;
 	display: flex;
 	align-items: center;
-	padding: 80px 0;
+	padding: 120px 0;
 	z-index: 1;
 
+	${Grid} {
+		grid-template-columns: repeat(4, 1fr);
+	}
+
+	.swiper {
+		width: 100%;
+		max-width: 100%;
+		overflow: hidden;
+		padding: 0 20px;
+		margin: 0;
+	}
+
+	.swiper-wrapper {
+		align-items: stretch;
+	}
+
+	.swiper-slide {
+		width: auto;
+		max-width: none;
+		margin: 0;
+		overflow: hidden;
+	}
+
 	${media.lessThan('lg')`
-		padding: 40px 0;
+		overflow-x: hidden;
+
+		${Container} {
+			max-width: 100%;
+			padding: 0;
+		}
 	`}
-`;
 
-export const Grid = styled.div<{ $gap?: number }>`
-	${({ $gap }) => css`
-		display: grid;
-		gap: ${$gap ?? 40}px;
-		grid-template-columns: 2fr repeat(4, 1fr);
-		grid-template-rows: 150px 150px;
-
-		${media.lessThan('lg')`
-			gap: ${$gap ? $gap - 6 : 24}px;
-			grid-template-rows: 130px 130px;
-		`}
-
-		${media.lessThan('md')`
-			gap: ${$gap ? $gap - 10 : 20}px;
-			grid-template-columns: repeat(3, 1fr);		
-			grid-template-rows: repeat(3, 20vw);
-		`}
+	${media.lessThan('md')`
+		padding: 80px 0;
 	`}
 `;
 
@@ -44,19 +55,13 @@ export const GalleryImage = styled(motion.div)`
 	position: relative;
 	top: 0;
 
-	border-radius: ${theme.radius.border};
+	border-radius: ${theme.radius.block};
 	overflow: hidden;
 	box-shadow: none;
+	height: 280px;
 
 	cursor: zoom-in;
 	transition: 0.2s;
-
-	&.big {
-		grid-column-start: 1;
-		grid-column-end: 2;
-		grid-row-start: 1;
-		grid-row-end: 3;
-	}
 
 	${WrapperFetchedImage} {
 		width: 100%;
@@ -68,13 +73,8 @@ export const GalleryImage = styled(motion.div)`
 		box-shadow: ${theme.layout.shadow.gallery};
 	}
 
-	${media.lessThan('md')`
-		&, &.big {	
-			grid-column-start: auto;
-			grid-column-end: auto;
-			grid-row-start: auto;
-			grid-row-end: auto;
-		}
+	${media.lessThan('lg')`
+		width: 200px;
 	`}
 `;
 

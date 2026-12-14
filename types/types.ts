@@ -14,14 +14,12 @@ export type GalleryImageType = {
 	tag?: ImageCategory;
 };
 
-// Main Slider
+// Advantage
 
-export type MainSliderType = {
-	title: string;
-	order: number;
-	description: string;
-	tag: ImageCategory;
-	images: GalleryImageType[];
+export type Advantage = {
+	title: 'Вместимость (банкет)' | 'Общая площадь' | 'Вместимость (фуршет)';
+	count: number;
+	measure?: string;
 };
 
 // Hall
@@ -29,10 +27,10 @@ export type MainSliderType = {
 export type HallType = {
 	name: string;
 	order: number;
-	advantages: string[];
+	pluses: string[];
+	advantages: Advantage[];
 	description: string[];
 	images?: GalleryImageType[];
-	video?: string[] | null;
 	tag: HallsTypes;
 };
 

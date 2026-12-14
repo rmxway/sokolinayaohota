@@ -12,7 +12,7 @@ export const SelectWrapper = styled.div<{ $opened: boolean }>`
 
 	& > button {
 		position: absolute;
-		height: 52px;
+		height: 64px;
 		width: 50px;
 		right: 0;
 		top: 0;

@@ -8,6 +8,7 @@ import {
 	InputWrapper,
 } from './styled';
 import { memo } from 'react';
+import { FieldError } from 'react-hook-form';
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 	/** Uniq name for field */
@@ -15,7 +16,7 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 	success?: boolean;
 	danger?: boolean;
 	disabled?: boolean;
-	error?: string | null;
+	error?: FieldError;
 	// maskType?: 'phone';
 	icon?: keyof typeof icofont;
 }
@@ -77,16 +78,16 @@ const InputUI = memo(
 				{icon ? <Icon icon={icon} /> : null}
 				<div />
 			</InputWrapper>
-			{error ? (
+			{error && (
 				<InputError
 					variants={animateError}
 					initial="start"
 					animate="end"
 					exit="end"
 				>
-					{error}
+					{error.message}
 				</InputError>
-			) : null}
+			)}
 		</InputBlockWrapper>
 	),
 	(prev, next) => prev.value == next.value,

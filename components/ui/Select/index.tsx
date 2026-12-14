@@ -1,5 +1,5 @@
-import { useField } from 'formik';
 import { FC, useState } from 'react';
+import { useFormContext } from 'react-hook-form';
 
 import { Icon } from '@/components/Icon';
 import { InputProps, InputUI } from '@/components/ui';
@@ -8,27 +8,26 @@ import { SelectWrapper } from './styled';
 
 interface SelectProps extends InputProps {
 	values: string[];
+	name: string;
 }
 
 export const SelectUI: FC<SelectProps> = ({
 	values: selectValues,
+	name,
 	...props
 }) => {
 	const [isOpen, setOpen] = useState(false);
-	const [field, meta, helpers] = useField(props);
 
+	const { register, setValue } = useFormContext();
+	
 	const handleOpen = (val: string) => {
-		helpers.setValue(val);
-		setOpen((prev) => !prev);
+		setValue(name, val);
+		setOpen(false);
 	};
 
 	return (
 		<SelectWrapper $opened={isOpen}>
-			<InputUI
-				{...props}
-				error={meta.touched && meta.error ? meta.error : null}
-				{...field}
-			/>
+			<InputUI {...props} {...register(name)} />
 			<button
 				data-testid="select-toggle-button"
 				type="button"

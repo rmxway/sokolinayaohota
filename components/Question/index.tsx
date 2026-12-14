@@ -25,7 +25,6 @@ export const Question: FC<QuestionType> = ({ answer, question, id }) => {
 				animate={{
 					height: checked ? 'auto' : 0,
 					opacity: checked ? 1 : 0,
-					marginBottom: checked ? 10 : 0,
 					transition: {
 						duration: 0.2,
 						type: 'spring',

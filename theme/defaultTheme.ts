@@ -1,4 +1,4 @@
-import { desaturate } from 'polished';
+import { lighten } from 'polished';
 import { DefaultTheme } from 'styled-components';
 
 export const defaultTheme: DefaultTheme = {
@@ -11,7 +11,7 @@ export const defaultTheme: DefaultTheme = {
 			danger: '#FF4773',
 			disabled: '#8C8882',
 			brown: '#42210B',
-			white: '#FFFFFF',
+			white: '#EEEEEE',
 			base: '#26221C',
 		},
 		gray: {
@@ -29,7 +29,7 @@ export const defaultTheme: DefaultTheme = {
 			golden: (deg = '180deg') =>
 				`linear-gradient(${deg}, ${defaultTheme.colors.solid.primary}, #FDC087)`,
 			brown: (deg = '180deg') =>
-				`linear-gradient(${deg}, ${defaultTheme.colors.solid.brown}, ${desaturate(0.35, defaultTheme.colors.solid.brown)})`,
+				`linear-gradient(${deg}, ${defaultTheme.colors.solid.brown}, ${lighten(0.075, defaultTheme.colors.solid.brown)})`,
 			rubin: (deg = '180deg') =>
 				`linear-gradient(${deg}, ${defaultTheme.colors.solid.danger} 0%, #F22E13 100%)`,
 			disabled: (deg = '180deg') =>

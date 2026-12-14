@@ -12,7 +12,15 @@ import eslintPluginStorybook from 'eslint-plugin-storybook';
 
 export default [
 	{
-		ignores: ['build', '.react-router', 'storybook-static'],
+		ignores: [
+			'build',
+			'.react-router',
+			'storybook-static',
+			'.gigacode_vsc',
+			'node_modules',
+			'.vscode',
+			'.yarn',
+		],
 	},
 	{
 		files: ['**/*.{js,cjs,mjs}'],

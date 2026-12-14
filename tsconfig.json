@@ -9,7 +9,7 @@
 		".storybook/**/*.js",
 		"./vitest.setup.ts"
 	],
-	"exclude": ["node_modules", ".vscode", "storybook-static"],
+	"exclude": ["node_modules", ".vscode", "storybook-static", "build"],
 	"compilerOptions": {
 		"target": "ESNext",
 		"module": "ESNext",

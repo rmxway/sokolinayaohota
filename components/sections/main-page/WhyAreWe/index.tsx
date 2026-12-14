@@ -4,7 +4,6 @@ import { AdvantageType } from '@/types/types';
 import { Icon, ImageBackground } from '@/components';
 import { ErrorMessage } from '@/components/ErrorMessage';
 import { Container, Grid, Title } from '@/components/Layout';
-import image from '/assets/img/why-we-are.jpg';
 
 import { IconWrapper, Item, ItemDescription, Wrapper } from './styled';
 
@@ -16,7 +15,7 @@ type WhyAreWeProps = {
 export const WhyAreWe: FC<WhyAreWeProps> = ({ data, error }) => (
 	<Wrapper>
 		<Container $grid $direction="row" $gap={40}>
-			<Title color="disabled">Почему мы?</Title>
+			<Title $color="disabled">Почему нас выбирают?</Title>
 			{data?.length ? (
 				<Grid
 					$gap={20}
@@ -60,7 +59,7 @@ export const WhyAreWe: FC<WhyAreWeProps> = ({ data, error }) => (
 			)}
 		</Container>
 
-		<ImageBackground image={image} />
+		<ImageBackground image="/assets/img/why-we-are.svg" position="top" />
 	</Wrapper>
 );
 

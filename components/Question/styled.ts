@@ -6,12 +6,13 @@ import { defaultTheme as theme, media } from '@/theme';
 
 export const Answer = styled(motion.div)`
 	position: relative;
-	font-size: 1.125rem;
+	font-size: 22px;
 	color: ${theme.colors.solid.disabled};
 	overflow: hidden;
+	padding-right: 40px;
 
 	${media.lessThan('md')`
-		font-size: 1rem;
+		font-size: 18px;
 	`}
 `;
 
@@ -37,7 +38,7 @@ export const PlusMinus = styled.div`
 		position: absolute;
 	}
 
-	${media.lessThan('lg')`
+	${media.lessThan('md')`
 		font-size: 1.6rem;
 		width: 26px;
 		height: 26px;
@@ -46,7 +47,7 @@ export const PlusMinus = styled.div`
 
 export const Wrapper = styled(motion.label)`
 	position: relative;
-	padding: 20px 30px 10px;
+	padding: 30px;
 	width: 100%;
 	background-color: #fff;
 	border-radius: ${theme.radius.block};
@@ -57,7 +58,7 @@ export const Wrapper = styled(motion.label)`
 	transition: box-shadow 0.2s;
 
 	${Title} {
-		font-size: 0.9rem;
+		font-size: 18px;
 		text-transform: uppercase;
 		line-height: 30px;
 		text-overflow: ellipsis;
@@ -84,8 +85,12 @@ export const Wrapper = styled(motion.label)`
 		}
 	}
 
-	${media.lessThan('lg')`
-		padding: 10px 20px 10px;
+	${media.lessThan('md')`
+		padding: 20px;
+
+		${Title} {
+			font-size: 16px;
+		}
 	`}
 `;
 
