@@ -19,8 +19,8 @@
 /storybook-static
 debug-storybook.log
 
-# netlify
-.netlify
+# ai
+*.md
 
 # production
 /build
