@@ -50,6 +50,7 @@ const mixinButton = ($background = '#fff', $color = '#fff') => css`
 const propsMobile = css`
 	height: 40px;
 	font-size: 1.125rem;
+	min-width: auto;
 
 	.icofont {
 		font-size: 1rem;
@@ -73,8 +74,9 @@ const Button = styled.button<ButtonProps>`
 		background: none;
 		border-radius: ${theme.radius.border};
 
-		padding: 2px 16px 0px;
-		height: 52px;
+		padding: 4px 16px 0px;
+		height: 64px;
+		min-width: 170px;
 
 		display: flex;
 		justify-content: center;
@@ -117,7 +119,7 @@ const Button = styled.button<ButtonProps>`
 				);
 			if ($brown)
 				return mixinButton(
-					theme.colors.solid.brown,
+					theme.colors.gradients.brown(),
 					theme.colors.solid.primary,
 				);
 			if ($success)
@@ -147,7 +149,7 @@ const Button = styled.button<ButtonProps>`
 
 		${$mobile && propsMobile}
 
-		${media.lessThan('lg')`${propsMobile}`}
+		${media.lessThan('md')`${propsMobile}`}
 	`}
 `;
 

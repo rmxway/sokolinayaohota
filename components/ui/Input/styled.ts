@@ -17,8 +17,8 @@ export const InputBlockWrapper = styled.div`
 
 export const InputWrapper = styled(motion.label)<Partial<InputTypes>>`
 	position: relative;
-	padding: 0 16px;
-	height: 52px;
+	padding: 0 20px;
+	height: 64px;
 	width: 100%;
 	max-width: 100%;
 	display: inline-flex;
@@ -38,9 +38,9 @@ export const InputWrapper = styled(motion.label)<Partial<InputTypes>>`
 		content: '';
 		background-color: #fff;
 		border-radius: ${theme.radius.border};
-		border: 1px solid #aaa;
+		border: 1px solid ${theme.colors.gray.$3};
 		z-index: 1;
-		transition: border-color box-shadow 0.2s;
+		transition: all 0.2s;
 	}
 
 	input {
@@ -53,6 +53,10 @@ export const InputWrapper = styled(motion.label)<Partial<InputTypes>>`
 		background: none;
 		z-index: 2;
 		color: ${theme.colors.gray.$8};
+
+		&::placeholder {
+			color: ${theme.colors.gray.$5};
+		}
 	}
 
 	& > input:focus ~ div {
@@ -81,7 +85,6 @@ export const InputWrapper = styled(motion.label)<Partial<InputTypes>>`
 	${(props) =>
 		props.$danger &&
 		css`
-			margin-bottom: 12px;
 			&,
 			.icofont {
 				color: ${theme.colors.solid.danger};
@@ -121,7 +124,7 @@ export const InputWrapper = styled(motion.label)<Partial<InputTypes>>`
 			}
 		`}
 
-	${media.lessThan('lg')`
+	${media.lessThan('md')`
 		height: 40px;
 
 		.icofont {
@@ -132,7 +135,7 @@ export const InputWrapper = styled(motion.label)<Partial<InputTypes>>`
 
 export const InputError = styled(motion.div)`
 	position: absolute;
-	top: 90%;
+	top: calc(100% + 2px);
 	color: ${theme.colors.solid.danger};
 	font-size: 0.85rem;
 	text-align: left;

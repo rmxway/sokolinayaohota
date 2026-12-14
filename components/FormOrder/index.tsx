@@ -1,4 +1,4 @@
-import { Formik } from 'formik';
+// import { Formik } from 'formik';
 import { FC, useState } from 'react';
 
 import { Grid } from '@/components/Layout';
@@ -8,6 +8,8 @@ import { fadeInOut } from '@/theme/styles/motionAnimations';
 
 import { FinalText, FormStyled } from './styled';
 import { validationSchema } from './validationSchema';
+import { SubmitHandler, useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
 
 type FormOrderProps = {
 	fetchUrl?: string;
@@ -16,139 +18,109 @@ type FormOrderProps = {
 
 export interface FormData {
 	name: string;
-	email: string;
 	phone: string;
+	email?: string;
 }
 
 export const FormOrder: FC<FormOrderProps> = ({ fetchUrl, name }) => {
+	const {
+		register,
+		handleSubmit,
+		formState: { isSubmitting, isValid, isSubmitSuccessful, errors },
+	} = useForm<FormData>({
+		resolver: yupResolver(validationSchema),
+		mode: 'all',
+	});
 	const [error, setError] = useState('');
-	const [isComplete, setIsComplete] = useState(false);
 
-	const onSubmit = async (values: FormData) => {
-		const { phone } = values;
+	const onSubmit: SubmitHandler<FormData> = async (data) => {
+		const { phone } = data;
 
-		const data: FormData = {
-			...values,
+		const newData: FormData = {
+			...data,
 			phone: phone.replace(regexpFilterNumber, ''),
 		};
 
 		try {
 			if (fetchUrl) {
-				await fetch(fetchUrl, {
+				const resp = await fetch(fetchUrl, {
 					method: 'POST',
 					headers: {
 						'Content-Type': 'application/json',
 					},
-					body: JSON.stringify(data),
+					body: JSON.stringify(newData),
 				});
+
+				if (!resp.ok) {
+					throw new Error('Данные не были отправлены');
+				}
 			}
 		} catch (e) {
 			setError((e as Error).message);
-		} finally {
-			setIsComplete((prev) => !prev);
 		}
 	};
 
 	return (
-		<Formik
-			initialValues={{ name: '', email: '', phone: '' }}
-			validationSchema={validationSchema}
-			onSubmit={(values) => onSubmit(values)}
-			validateOnMount
-			validateOnChange
+		<FormStyled
+			onSubmit={handleSubmit(onSubmit)}
+			$fetching={isSubmitting}
+			name={name}
 		>
-			{({
-				errors,
-				touched,
-				values,
-				handleBlur,
-				handleChange,
-				handleSubmit,
-				isValid,
-				isSubmitting,
-			}) => (
-				<FormStyled
-					onSubmit={handleSubmit}
-					$fetching={isSubmitting}
-					name={name}
+			<Grid
+				$direction="row"
+				$justify="stretch"
+				$gap={30}
+				variants={fadeInOut}
+				initial="start"
+				animate={isSubmitSuccessful ? 'start' : 'end'}
+				exit="start"
+				key="Flex"
+			>
+				<InputUI
+					type="text"
+					error={errors.name}
+					placeholder="Имя *"
+					{...register('name')}
+				/>
+				<InputUI
+					type="text"
+					error={errors.phone}
+					placeholder="Телефон *"
+					{...register('phone')}
+				/>
+				<InputUI
+					type="email"
+					error={errors.email}
+					placeholder="Электронная почта"
+					{...register('email')}
+				/>
+				<ButtonUI
+					$primary
+					type="submit"
+					disabled={!isValid}
+					$w100
+					$icon="arrow"
 				>
-					<Grid
-						$direction="row"
-						$justify="stretch"
-						$gap={20}
-						variants={fadeInOut}
-						animate={isComplete ? 'start' : 'end'}
-						key="Flex"
-					>
-						<InputUI
-							type="text"
-							id="name"
-							name="name"
-							error={
-								touched.name && errors.name ? errors.name : null
-							}
-							placeholder="Имя *"
-							onChange={handleChange}
-							onBlur={handleBlur}
-							value={values.name}
-						/>
-						<InputUI
-							type="text"
-							id="phone"
-							name="phone"
-							icon="phone"
-							error={
-								touched.phone && errors.phone
-									? errors.phone
-									: null
-							}
-							placeholder="Телефон *"
-							onChange={handleChange}
-							onBlur={handleBlur}
-							value={values.phone}
-						/>
-						<InputUI
-							type="email"
-							id="email"
-							name="email"
-							icon="mail"
-							error={
-								touched.email && errors.email
-									? errors.email
-									: null
-							}
-							placeholder="Электронная почта"
-							onChange={handleChange}
-							onBlur={handleBlur}
-							value={values.email}
-						/>
-						<ButtonUI
-							$danger
-							type="submit"
-							disabled={!isValid}
-							$w100
-						>
-							Отправить
-						</ButtonUI>
-					</Grid>
+					Отправить
+				</ButtonUI>
+			</Grid>
 
-					<FinalText
-						variants={fadeInOut}
-						initial="start"
-						animate={isComplete ? 'end' : 'start'}
-						$valid={!!error}
-					>
-						{error || (
-							<>
-								Спасибо!
-								<br />В ближайшее время <br />с вами свяжется
-								наш менеджер.
-							</>
-						)}
-					</FinalText>
-				</FormStyled>
-			)}
-		</Formik>
+			<FinalText
+				variants={fadeInOut}
+				initial="start"
+				animate={isSubmitSuccessful ? 'end' : 'start'}
+				$valid={!error}
+			>
+				{error || (
+					<>
+						Спасибо!
+						<br />
+						Тестовый запрос <br />
+						был сформирован.
+					</>
+				)}
+			</FinalText>
+		</FormStyled>
 	);
 };
 

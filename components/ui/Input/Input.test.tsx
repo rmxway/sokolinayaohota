@@ -50,7 +50,7 @@ describe('InputUI', () => {
 		customRender(
 			<InputUI
 				name="test"
-				error="Обязательное поле"
+				error={{ message: 'Обязательное поле', type: 'required' }}
 				placeholder="Тест"
 				value=""
 				onChange={() => {}}
@@ -150,7 +150,7 @@ describe('InputUI', () => {
 		customRender(
 			<InputUI
 				name="test"
-				error="Ошибка"
+				error={{ type: 'required', message: 'Ошибка' }}
 				placeholder="Тест"
 				value=""
 				onChange={() => {}}

@@ -24,14 +24,13 @@ export const FinalText = styled(motion.div)<{ $valid: boolean }>`
 	align-items: center;
 	justify-content: center;
 	text-align: center;
-	padding: 56px 0 80px;
 	z-index: 0;
 	font-family: ${(props) => props.theme.layout.fonts.header};
-	color: ${(props) =>
-		!props.$valid
-			? props.theme.colors.solid.success
-			: props.theme.colors.solid.danger};
-	font-size: 28px;
+	color: ${({$valid, theme}) =>
+		$valid
+			? theme.colors.solid.white
+			: theme.colors.solid.danger};
+	font-size: 32px;
 `;
 
 export default FinalText;

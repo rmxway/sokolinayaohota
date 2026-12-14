@@ -96,7 +96,7 @@ export const Modal: FC<ModalProps> = ({
 						$gallery={gallery}
 					>
 						{header && (
-							<Title className="modal-header" size="40px">
+							<Title className="modal-header" $size="30px">
 								{header}
 							</Title>
 						)}

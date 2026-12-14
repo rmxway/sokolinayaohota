@@ -8,7 +8,7 @@ export const validationSchema = Yup.object().shape({
 		.min(4, 'Очень короткое имя')
 		.max(25, 'Должно быть не больше 25 символов')
 		.matches(regexpWords, {
-			message: 'Не используйте цифры',
+			message: 'Имя должно быть корректным',
 			excludeEmptyString: true,
 		}),
 	phone: Yup.string()
@@ -18,8 +18,8 @@ export const validationSchema = Yup.object().shape({
 			excludeEmptyString: true,
 		})
 		.trim(),
-	email: Yup.string().matches(regexpEmail, {
-		message: 'Неправильный email',
+	email: Yup.string().trim().matches(regexpEmail, {
+		message: 'Email должен быть корректным',
 		excludeEmptyString: true,
 	}),
 	event: Yup.string()

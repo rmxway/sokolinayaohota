@@ -41,7 +41,7 @@ type ModalWindowTypes = {
 export const ModalWindow = styled(motion.div)<ModalWindowTypes>`
 	position: relative;
 	z-index: 1;
-	background-color: #fff;
+	background-image: ${theme.colors.gradients.light()};
 	padding: 40px;
 	width: auto;
 	margin: auto;

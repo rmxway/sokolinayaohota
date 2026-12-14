@@ -5,13 +5,11 @@ import { SliderStyle, SliderWrapper } from '@/components/Slider/styled';
 import { defaultTheme as theme, media } from '@/theme';
 
 export const MainBlock = styled(Container)`
-	padding-top: 80px;
 	padding-bottom: 80px;
 	min-height: 50vh;
 	align-items: start;
 
 	${media.lessThan('lg')`
-		padding-top: 40px;
 		padding-bottom: 40px;
 		min-height: auto;
 	`}
@@ -34,13 +32,15 @@ export const Sidebar = styled.div`
 	a {
 		margin: 0;
 		padding: 0;
-		font-size: 1.5rem;
-		color: ${theme.colors.solid.disabled};
+		font-family: ${theme.layout.fonts.inter};
+		font-size: 20px;
+		color: ${theme.colors.gray.$5};
+		transition: all 0.2s;
 		cursor: pointer;
 
 		&:hover,
 		&.active {
-			color: ${theme.colors.solid.secondary};
+			color: ${theme.colors.solid.brown};
 		}
 	}
 
@@ -62,18 +62,18 @@ export const FormBlock = styled.div`
 	min-height: 40vh;
 	padding: 80px 0;
 	width: 100%;
-	background-image: ${theme.colors.gradients.black2('0deg')};
-	color: ${theme.colors.solid.primary};
+	display: grid;
+	gap: 40px;
 
 	${Container} {
-		grid-template-columns: 1fr 1.5fr;
+		justify-content: center;
+		grid-template-columns: 600px;
 	}
 
 	.info {
 		display: block;
 		font-size: 1.35rem;
 		text-align: left;
-		color: ${theme.colors.solid.primary};
 	}
 
 	${media.lessThan('lg')`
@@ -188,11 +188,12 @@ export const HallAdvantages = styled.div`
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: 20px;
+		gap: 10px;
 
 		font-family: ${theme.layout.fonts.header};
-		font-size: 1.5rem;
-		line-height: 1.2;
+		font-size: 22px;
+		line-height: 1;
+		color: ${theme.colors.solid.brown};
 
 		li {
 			display: grid;
@@ -217,7 +218,7 @@ export const PhoneBlock = styled.div`
 	padding: 40px;
 	margin-top: 20px;
 	border-radius: ${theme.radius.block};
-	background-image: ${theme.colors.gradients.black('180deg')};
+	background-image: ${theme.colors.gradients.black2('180deg')};
 	color: #fff;
 	overflow: hidden;
 
@@ -225,20 +226,20 @@ export const PhoneBlock = styled.div`
 
 	div {
 		font-family: ${theme.layout.fonts.header};
-		font-size: 1.5rem;
+		font-size: 24px;
 		text-transform: uppercase;
 		line-height: 1.2;
 		margin-bottom: 8px;
 	}
 
 	p {
-		font-size: 1.2rem;
+		font-size: 18px;
 	}
 
 	a {
 		display: block;
-		font-size: 1.4rem;
-		font-weight: 500;
+		font-size: 18px;
+		font-weight: 600;
 		margin: 0 8px 4px 0;
 		color: #fff;
 	}

@@ -74,35 +74,42 @@ export function ContentHalls({ loaderData, params }: Route.ComponentProps) {
 							))}
 						</Grid>
 					</Sidebar>
-					<HallsPage {...currentHall} />
-				</MainBlock>
-				<FormBlock>
-					<Container $grid $direction="column" $gap={40}>
-						<Grid $gap={20} $direction="row">
-							<Grid $gap={20} $direction="column" $align="center">
-								<Icon icon="secure" size={40} />
-								<Title color="primary">Бронирование</Title>
-							</Grid>
+					<HallsPage {...currentHall}>
+						<FormBlock>
 							<Grid $gap={20} $direction="row">
-								<span className="info">
-									Отправьте заявку на проведение мероприятия,
-									и наши специалисты подберут для вас самые
-									лучшие условия, помогут составить меню с
-									учетом ваших пожеланий. Скидки для всех.
-								</span>
-								<span className="info">
-									Мы позаботимся о том, что бы ваше торжество
-									запомнилось на всю жизнь!
-								</span>
+								<Grid
+									$gap={10}
+									$direction="column"
+									$align="center"
+									$justify="center"
+								>
+									<Icon icon="secure" size={30} />
+									<Title $size="32px" $family="header">
+										Бронирование
+									</Title>
+								</Grid>
+								<Grid $gap={20} $direction="row">
+									<span className="info">
+										Отправьте заявку на проведение
+										мероприятия, и наши специалисты подберут
+										для вас самые лучшие условия, помогут
+										составить меню с учетом ваших пожеланий.
+										Скидки для всех.
+									</span>
+									<span className="info">
+										Мы позаботимся о том, что бы ваше
+										торжество запомнилось на всю жизнь!
+									</span>
+								</Grid>
 							</Grid>
-						</Grid>
-						<FormOrderHall
-							key={type}
-							name={String(type)}
-							fetchUrl="send-hall-request"
-						/>
-					</Container>
-				</FormBlock>
+							<FormOrderHall
+								key={type}
+								name={String(type)}
+								fetchUrl="send-hall-request"
+							/>
+						</FormBlock>
+					</HallsPage>
+				</MainBlock>
 			</>
 		)
 	);
