@@ -1,12 +1,6 @@
 import { GalleryImageType, ImageCategory } from '@/types/types';
 import { ResponseData } from '@/app/content';
-import {
-	advantages,
-	galleryImages,
-	halls,
-	mainSlider,
-	questions,
-} from '@/mock';
+import { advantages, galleryImages, halls, questions } from '@/mock';
 
 const galleryCategories: { name: string; tag: ImageCategory }[] = [
 	{ tag: 'all', name: 'Все' },
@@ -21,7 +15,7 @@ export function getMainPageData(): ResponseData {
 		advantages,
 		faqs: questions,
 		galleryImages,
-		mainSlides: mainSlider,
+		mainSlides: halls,
 	};
 }
 

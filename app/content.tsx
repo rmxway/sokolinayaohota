@@ -3,7 +3,7 @@ import { lazy, Suspense } from 'react';
 import {
 	AdvantageType,
 	GalleryImageType,
-	MainSliderType,
+	HallType,
 	QuestionType,
 } from '@/types/types';
 import { PageLoader } from '@/components/ui';
@@ -31,7 +31,7 @@ const WhyAreWe = lazy(() => import('@/components/sections/main-page/WhyAreWe'));
 export interface ResponseData {
 	faqs: QuestionType[];
 	advantages: AdvantageType[];
-	mainSlides: MainSliderType[];
+	mainSlides: HallType[];
 	galleryImages: GalleryImageType[];
 }
 export interface MainPageProps {
@@ -54,10 +54,10 @@ export default function ContentLayout({ loaderData }: Route.ComponentProps) {
 	return (
 		<Suspense fallback={<PageLoader />}>
 			<SliderBlock data={data?.mainSlides} {...{ error }} />
-			<PresentBanner />
 			<WhyAreWe data={data?.advantages} {...{ error }} />
+			<PresentBanner />
 			<GalleryBlock
-				data={data?.galleryImages.slice(0, 9)}
+				data={data?.galleryImages.slice(5, 13)}
 				{...{ error }}
 			/>
 			<DiscountBlock />
