@@ -80,7 +80,7 @@ export const MobileNav = styled(motion.div)`
 	flex-direction: column;
 	align-items: center;
 
-	background-image: ${theme.colors.gradients.golden()};
+	background-image: ${theme.colors.gradients.black()};
 	box-shadow: ${theme.layout.shadow.big};
 	margin: 0;
 	padding: 40px;
@@ -189,17 +189,21 @@ export const NavbarItem = styled(motion.div)<{ $active?: boolean }>`
 		${media.lessThan('md')`
 			font-size: 1.75rem;
 			margin-bottom: 1rem;
-			color: ${theme.colors.solid.brown}77;
+			color: ${theme.colors.solid.primary}77;
 
 			${
 				$active &&
 				css`
-					color: ${theme.colors.solid.brown};
+					color: ${theme.colors.solid.primary};
 				`
 			}
 
+			&:after {
+				display: none;
+			}
+
 			&:hover {
-				color: ${theme.colors.solid.brown};
+				color: ${theme.colors.solid.white};
 			}
 		`}
 	`}

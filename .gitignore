@@ -15,6 +15,9 @@
 /.react-router/
 /out/
 
+.vscode/
+.agents/
+
 # storybook
 /storybook-static
 debug-storybook.log
