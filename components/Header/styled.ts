@@ -87,7 +87,7 @@ export const Banner = styled.div`
 		padding-top: 100px;
 
 		${Title}, span.${Title.styledComponentId} {			
-			font-size: 40px;
+			font-size: 30px;
 		}
 	`}
 `;

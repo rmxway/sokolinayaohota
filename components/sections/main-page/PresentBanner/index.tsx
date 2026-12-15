@@ -13,25 +13,34 @@ export const PresentBanner: FC = () => {
 
 	return (
 		<Wrapper>
-			<Container $direction='row' $gap={32}>
+			<Container $direction="row">
 				<TextBlock $direction="row" $gap={24} $align="center">
 					<MainText>
-						<div>Ресторан<br/>«Соколиная охота»</div>
+						<div>
+							Ресторан
+							<br />
+							«Соколиная охота»
+						</div>
 						это прекрасное место для комфортного отдыха даже самых
 						взыскательных гурманов в необычном и очаровательном
 						интерьере.
 					</MainText>
 					<p>
 						<strong>Уважаемые гости!</strong>
-						<span>Малый банкетный зал и зал Русская Усадьба функционирует в прежнем режиме.<br />Принимаем заказы на все залы!</span>
+						<span>
+							Малый банкетный зал и зал Русская Усадьба
+							функционирует в прежнем режиме.
+							<br />
+							Принимаем заказы на все залы!
+						</span>
 					</p>
+					<ButtonUI
+						$primary
+						onClick={() => dispatch(actions.changeModal('order'))}
+					>
+						Заказать зал
+					</ButtonUI>
 				</TextBlock>
-				<ButtonUI
-					$primary
-					onClick={() => dispatch(actions.changeModal('order'))}
-				>
-					Заказать зал
-				</ButtonUI>
 			</Container>
 			<ImageBackground image="/assets/img/wrapper-text.jpg" />
 		</Wrapper>

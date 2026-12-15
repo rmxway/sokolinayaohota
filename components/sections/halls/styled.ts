@@ -5,16 +5,16 @@ import { SliderStyle, SliderWrapper } from '@/components/Slider/styled';
 import { defaultTheme as theme, media } from '@/theme';
 
 export const MainBlock = styled(Container)`
-	padding-bottom: 80px;
+	padding-bottom: 120px;
 	min-height: 50vh;
 	align-items: start;
 
 	${media.lessThan('lg')`
-		padding-bottom: 40px;
 		min-height: auto;
 	`}
 
 	${media.lessThan('md')`
+		padding-bottom: 80px;
 		grid-auto-flow: row;
 	`}
 `;
@@ -60,7 +60,7 @@ export const Sidebar = styled.div`
 export const FormBlock = styled.div`
 	position: relative;
 	min-height: 40vh;
-	padding: 80px 0;
+	padding-top: 80px;
 	width: 100%;
 	display: grid;
 	gap: 40px;
@@ -76,8 +76,8 @@ export const FormBlock = styled.div`
 		text-align: left;
 	}
 
-	${media.lessThan('lg')`
-		padding: 40px 0 80px;
+	${media.lessThan('xl')`
+		padding: 40px 0;
 		min-height: auto;
 		
 		${Container} {		
@@ -137,14 +137,25 @@ export const BlockContent = styled.div`
 export const RightBlock = styled.div`
 	position: sticky;
 	top: 20px;
+	display: grid;
+	gap: 20px;
+	grid-auto-flow: row;
+	grid-template-columns: 1fr;
 	bottom: 20px;
 	width: 500px;
 
 	${media.lessThan('xl')`
 		position: relative;		
 		width: 100%;
+		grid-auto-flow: column;
+		grid-template-columns: 1fr 1fr;
 		top: 0;
 		bottom: 0;
+	`}
+
+	${media.lessThan('sm')`
+		grid-auto-flow: row;
+		grid-template-columns: 1fr;
 	`}
 `;
 
@@ -203,7 +214,7 @@ export const HallAdvantages = styled.div`
 		}
 	}
 
-	${media.lessThan('lg')`
+	${media.lessThan('md')`
 		ul {
 			font-size: 1.25rem;
 			line-height: 1;
@@ -216,7 +227,7 @@ export const HallAdvantages = styled.div`
 export const PhoneBlock = styled.div`
 	position: relative;
 	padding: 40px;
-	margin-top: 20px;
+	width: 100%;
 	border-radius: ${theme.radius.block};
 	background-image: ${theme.colors.gradients.black2('180deg')};
 	color: #fff;
@@ -244,7 +255,7 @@ export const PhoneBlock = styled.div`
 		color: #fff;
 	}
 
-	${media.lessThan('lg')`
+	${media.lessThan('md')`
 		div {
 			font-size: 1.25rem;
 		}

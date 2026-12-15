@@ -1,5 +1,6 @@
 import { css } from 'styled-components';
 import theme from '@/theme/defaultTheme';
+import media from '../media';
 
 const base = css`
 	html {
@@ -43,6 +44,12 @@ const base = css`
 	.padding-top {
 		padding-top: 160px;
 	}
+
+	${media.lessThan('md')`
+		.padding-top {
+			padding-top: 120px;
+		}
+	`}
 
 	code {
 		font-family:

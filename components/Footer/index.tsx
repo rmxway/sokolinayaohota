@@ -19,7 +19,7 @@ export const FooterBlock = ({ additionalLayer }: ContactsProps) => {
 	return (
 		<Wrapper>
 			<Container $grid $gap={40} $direction="row" $center>
-				<Title $color="primary">
+				<Title $color="primary" $align='center'>
 					Как с нами <span>связаться ?</span>
 				</Title>
 				{additionalLayer}
