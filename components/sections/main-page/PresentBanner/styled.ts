@@ -10,7 +10,7 @@ export const Wrapper = styled.div`
 	padding: 580px 0 120px;
 
 	${media.lessThan('md')`
-		padding: 300px 0 80px;
+		padding: 80px 0;
 
 		${Container} {
 			padding: 0;

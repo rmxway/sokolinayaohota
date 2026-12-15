@@ -30,7 +30,6 @@ export const WrapperGalleryPage = styled.div`
 
 		${media.lessThan('xs')`
 			grid-template-columns: 1fr;
-			gap: 12px;
         `}
 	}
 `;
@@ -44,6 +43,9 @@ export const CategoryButton = styled.button<{ $active: boolean }>`
 			: theme.colors.solid.secondary};
 	cursor: pointer;
 	transition: all 0.2s;
+	padding: 0;
+	margin-right: 16px;
+	margin-bottom: 8px;
 `;
 
 export default WrapperGalleryPage;

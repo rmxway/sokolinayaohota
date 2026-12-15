@@ -85,6 +85,7 @@ export const InfoBlock = styled.div`
 
 export const Copyright = styled.div`
 	font-size: 18px;
+	text-align: center;
 	color: ${theme.colors.gray.$1}55;
 
 	${media.lessThan('md')`
