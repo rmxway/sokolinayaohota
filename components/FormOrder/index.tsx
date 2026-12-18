@@ -83,8 +83,9 @@ export const FormOrder: FC<FormOrderProps> = ({ fetchUrl, name }) => {
 					{...register('name')}
 				/>
 				<InputUI
-					type="text"
+					type="tel"
 					error={errors.phone}
+					mask="+7 (999) 999-99-99"
 					placeholder="Телефон *"
 					{...register('phone')}
 				/>

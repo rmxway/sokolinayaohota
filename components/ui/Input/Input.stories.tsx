@@ -59,3 +59,12 @@ export const WithIconDisabled: Input = {
 		disabled: true,
 	},
 };
+
+export const PhoneMask: Input = {
+	args: {
+		name: 'phone',
+		placeholder: '+7 (___) ___-__-__',
+		mask: '+7 (999) 999-99-99',
+		type: 'tel',
+	},
+};
