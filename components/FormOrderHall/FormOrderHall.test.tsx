@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 
 import { customRender } from '@/services/test-utils';
 import { FormOrderHall } from './index';
+import { getTodayDate } from '@/services/getTodayDate';
 
 global.fetch = vi.fn();
 
@@ -37,80 +38,80 @@ describe('FormOrderHall', () => {
 		});
 	});
 
-	// it('валидирует поле имени', async () => {
-	// 	const user = userEvent.setup();
-	// 	customRender(<FormOrderHall name="big-hall" />);
+	it('валидирует поле имени', async () => {
+		const user = userEvent.setup();
+		customRender(<FormOrderHall name="big-hall" />);
 
-	// 	const nameInput = screen.getByPlaceholderText('Имя *');
-	// 	await user.click(nameInput);
-	// 	await user.tab();
+		const nameInput = screen.getByPlaceholderText('Имя *');
+		await user.click(nameInput);
+		await user.tab();
 
-	// 	await waitFor(() => {
-	// 		expect(
-	// 			screen.getByText('Обязательно для заполнения'),
-	// 		).toBeInTheDocument();
-	// 	});
-	// });
+		await waitFor(() => {
+			expect(
+				screen.getByText('Обязательно для заполнения'),
+			).toBeInTheDocument();
+		});
+	});
 
-	// it('валидирует поле телефона', async () => {
-	// 	const user = userEvent.setup();
-	// 	customRender(<FormOrderHall name="big-hall" />);
+	it('валидирует поле телефона', async () => {
+		const user = userEvent.setup();
+		customRender(<FormOrderHall name="big-hall" />);
 
-	// 	const phoneInput = screen.getByPlaceholderText('Телефон *');
-	// 	await user.click(phoneInput);
-	// 	await user.tab();
+		const phoneInput = screen.getByPlaceholderText('Телефон *');
+		await user.click(phoneInput);
+		await user.tab();
 
-	// 	await waitFor(() => {
-	// 		expect(
-	// 			screen.getByText('Обязательно для заполнения'),
-	// 		).toBeInTheDocument();
-	// 	});
-	// });
+		await waitFor(() => {
+			expect(
+				screen.getByText('Обязательно для заполнения'),
+			).toBeInTheDocument();
+		});
+	});
 
-	// it('валидирует поле события', async () => {
-	// 	const user = userEvent.setup();
-	// 	customRender(<FormOrderHall name="big-hall" />);
+	it('валидирует поле события', async () => {
+		const user = userEvent.setup();
+		customRender(<FormOrderHall name="big-hall" />);
 
-	// 	const eventInput = screen.getByPlaceholderText('Событие *');
-	// 	await user.click(eventInput);
-	// 	await user.tab();
+		const eventInput = screen.getByPlaceholderText('Событие *');
+		await user.click(eventInput);
+		await user.tab();
 
-	// 	await waitFor(() => {
-	// 		expect(
-	// 			screen.getByText('Обязательно для заполнения'),
-	// 		).toBeInTheDocument();
-	// 	});
-	// });
+		await waitFor(() => {
+			expect(
+				screen.getByText('Обязательно для заполнения'),
+			).toBeInTheDocument();
+		});
+	});
 
-	// it('валидирует поле даты', async () => {
-	// 	const user = userEvent.setup();
-	// 	customRender(<FormOrderHall name="big-hall" />);
+	it('валидирует поле даты', async () => {
+		const user = userEvent.setup();
+		customRender(<FormOrderHall name="big-hall" />);
 
-	// 	const dateInput = screen.getByPlaceholderText('Дата *');
-	// 	await user.click(dateInput);
-	// 	await user.tab();
+		const dateInput = screen.getByPlaceholderText('Дата *');
+		await user.click(dateInput);
+		await user.tab();
 
-	// 	await waitFor(() => {
-	// 		expect(
-	// 			screen.getByText('Обязательно для заполнения'),
-	// 		).toBeInTheDocument();
-	// 	});
-	// });
+		await waitFor(() => {
+			expect(
+				screen.getByText('Обязательно для заполнения'),
+			).toBeInTheDocument();
+		});
+	});
 
-	// it('валидирует поле количества гостей', async () => {
-	// 	const user = userEvent.setup();
-	// 	customRender(<FormOrderHall name="big-hall" />);
+	it('валидирует поле количества гостей', async () => {
+		const user = userEvent.setup();
+		customRender(<FormOrderHall name="big-hall" />);
 
-	// 	const countPeopleInput = screen.getByPlaceholderText('Кол-во гостей *');
-	// 	await user.click(countPeopleInput);
-	// 	await user.tab();
+		const countPeopleInput = screen.getByPlaceholderText('Кол-во гостей *');
+		await user.click(countPeopleInput);
+		await user.tab();
 
-	// 	await waitFor(() => {
-	// 		expect(
-	// 			screen.getByText('Обязательно для заполнения'),
-	// 		).toBeInTheDocument();
-	// 	});
-	// });
+		await waitFor(() => {
+			expect(
+				screen.getByText('Обязательно для заполнения'),
+			).toBeInTheDocument();
+		});
+	});
 
 	it('позволяет выбрать событие из Select', async () => {
 		const user = userEvent.setup();
@@ -150,7 +151,7 @@ describe('FormOrderHall', () => {
 		});
 		await user.click(screen.getByText('Свадьба'));
 
-		await user.type(screen.getByPlaceholderText('Дата *'), '2024-12-31');
+		await user.type(screen.getByPlaceholderText('Дата *'), getTodayDate());
 		await user.type(screen.getByPlaceholderText('Кол-во гостей *'), '50');
 
 		await waitFor(() => {
@@ -189,7 +190,7 @@ describe('FormOrderHall', () => {
 		});
 		await user.click(screen.getByText(/день рождения/i));
 
-		await user.type(screen.getByPlaceholderText('Дата *'), '2024-12-31');
+		await user.type(screen.getByPlaceholderText('Дата *'), getTodayDate());
 		await user.type(screen.getByPlaceholderText('Кол-во гостей *'), '30');
 
 		const submitButton = screen.getByRole('button', { name: /отправить/i });
@@ -232,7 +233,7 @@ describe('FormOrderHall', () => {
 	// 	});
 	// 	await user.click(screen.getByText('Свадьба'));
 
-	// 	await user.type(screen.getByPlaceholderText('Дата *'), '2024-12-31');
+	// 	await user.type(screen.getByPlaceholderText('Дата *'), getTodayDate());
 	// 	await user.type(screen.getByPlaceholderText('Кол-во гостей *'), '50');
 
 	// 	const submitButton = screen.getByRole('button', { name: /отправить/i });
@@ -264,7 +265,7 @@ describe('FormOrderHall', () => {
 		});
 		await user.click(screen.getByText('Свадьба'));
 
-		await user.type(screen.getByPlaceholderText('Дата *'), '2024-12-31');
+		await user.type(screen.getByPlaceholderText('Дата *'), getTodayDate());
 		await user.type(screen.getByPlaceholderText('Кол-во гостей *'), '50');
 
 		const submitButton = screen.getByRole('button', { name: /отправить/i });
@@ -301,7 +302,7 @@ describe('FormOrderHall', () => {
 		});
 		await user.click(screen.getByText('Свадьба'));
 
-		await user.type(screen.getByPlaceholderText('Дата *'), '2024-12-31');
+		await user.type(screen.getByPlaceholderText('Дата *'), getTodayDate());
 		await user.type(screen.getByPlaceholderText('Кол-во гостей *'), '50');
 
 		const submitButton = screen.getByRole('button', { name: /отправить/i });

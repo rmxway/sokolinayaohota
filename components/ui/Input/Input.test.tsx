@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { customRender } from '@/services/test-utils';
@@ -186,5 +186,85 @@ describe('InputUI', () => {
 			'type',
 			'email',
 		);
+	});
+
+	it('форматирует значение по маске телефона', async () => {
+		const changedValues: string[] = [];
+		const handleChange = vi.fn((event: React.ChangeEvent<HTMLInputElement>) => {
+			changedValues.push(event.currentTarget.value);
+		});
+		const user = userEvent.setup();
+		customRender(
+			<InputUI
+				name="phone"
+				mask="+7 (999) 999-99-99"
+				defaultValue=""
+				onChange={handleChange}
+				placeholder="Телефон"
+			/>,
+		);
+
+		const input = screen.getByPlaceholderText('Телефон');
+		await user.type(input, '9991234567');
+
+		expect(input).toHaveValue('+7 (999) 123-45-67');
+		expect(changedValues.at(-1)).toBe('+7 (999) 123-45-67');
+	});
+
+	it('возвращает placeholder после удаления последней цифры', async () => {
+		const user = userEvent.setup();
+		customRender(
+			<InputUI
+				name="phone"
+				mask="+7 (999) 999-99-99"
+				defaultValue=""
+				onChange={() => {}}
+				placeholder="Телефон"
+			/>,
+		);
+
+		const input = screen.getByPlaceholderText('Телефон');
+		await user.type(input, '1');
+		await user.keyboard('{Backspace}');
+
+		expect(input).toHaveValue('');
+		expect(input).toHaveAttribute('placeholder', 'Телефон');
+	});
+
+	it('поддерживает буквенно-цифровую произвольную маску', async () => {
+		const user = userEvent.setup();
+		customRender(
+			<InputUI
+				name="code"
+				mask="aa-999"
+				defaultValue=""
+				onChange={() => {}}
+				placeholder="Код"
+			/>,
+		);
+
+		const input = screen.getByPlaceholderText('Код');
+		await user.type(input, 'ab12bc3');
+
+		expect(input).toHaveValue('ab-123');
+	});
+
+	it('позволяет удалить префикс телефона', () => {
+		customRender(
+			<InputUI
+				name="phone"
+				mask="+7 (999) 999-99-99"
+				defaultValue="+7 (999) 123-45-67"
+				onChange={() => {}}
+				placeholder="Телефон"
+			/>,
+		);
+
+		const input = screen.getByPlaceholderText('Телефон') as HTMLInputElement;
+		input.focus();
+		input.setSelectionRange(0, 2);
+		fireEvent.change(input, { target: { value: ' (999) 123-45-67' } });
+
+		expect(input).toHaveValue('');
 	});
 });

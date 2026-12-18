@@ -10,6 +10,7 @@ import { FinalText, FormStyled } from './styled';
 import { validationSchema } from './validationSchema';
 import { FormProvider, SubmitHandler, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { getTodayDate } from '@/services/getTodayDate';
 
 type FormOrderProps = {
 	fetchUrl?: string;
@@ -41,6 +42,7 @@ export const FormOrderHall = memo(
 			formState: { errors, isSubmitSuccessful, isSubmitting, isValid },
 		} = methods;
 		const [error, setError] = useState('');
+		const minDate = getTodayDate();
 
 		const onSubmit: SubmitHandler<FormHall> = async (data) => {
 			const { phone } = data;
@@ -90,7 +92,8 @@ export const FormOrderHall = memo(
 							error={errors.name}
 						/>
 						<InputUI
-							type="text"
+							type="tel"
+							mask='+7 (999) 999-99-99'
 							placeholder="Телефон *"
 							{...register('phone')}
 							error={errors.phone}
@@ -106,16 +109,20 @@ export const FormOrderHall = memo(
 							name="event"
 							values={['Свадьба', 'День рождения', 'Вечеринка']}
 							placeholder="Событие *"
+							error={errors.event}
 						/>
 						<InputUI
-							type="text"
+							type="date"
+							min={minDate}
 							placeholder="Дата *"
 							{...register('date')}
+							error={errors.date}
 						/>
 						<InputUI
 							type="text"
 							placeholder="Кол-во гостей *"
 							{...register('countPeople')}
+							error={errors.countPeople}
 						/>
 					</Grid>
 					{!isSubmitSuccessful ? (

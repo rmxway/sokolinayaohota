@@ -7,6 +7,7 @@ import {
 	InputError,
 	InputWrapper,
 } from './styled';
+import { useInputMask } from './useInputMask';
 import { memo } from 'react';
 import { FieldError } from 'react-hook-form';
 
@@ -17,20 +18,10 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 	danger?: boolean;
 	disabled?: boolean;
 	error?: FieldError;
-	// maskType?: 'phone';
+	/** Маска: 9 — цифра, a — буква, * — буква или цифра. */
+	mask?: string;
 	icon?: keyof typeof icofont;
 }
-
-/*
-import InputMask from 'react-input-mask';
-
-const mask = () => {
-	if (maskType === 'phone') {
-		return '(999)9999999';
-	}
-	return '';
-};
-*/
 
 /**
  *
@@ -49,48 +40,58 @@ const InputUI = memo(
 		danger,
 		disabled,
 		error,
-		// maskType,
+		mask,
 		className,
 		value,
+		defaultValue,
 		onChange,
 		onBlur,
 		...props
-	}: InputProps) => (
-		<InputBlockWrapper>
-			<InputWrapper
-				className={className}
-				$disabled={disabled}
-				$success={success}
-				$danger={!!error || danger}
-				htmlFor={name}
-			>
-				<input
-					// mask={mask()}
-					name={name}
-					value={value}
-					onChange={onChange}
-					onBlur={onBlur}
-					id={name}
-					disabled={disabled}
-					autoComplete="off"
-					{...props}
-				/>
-				{icon ? <Icon icon={icon} /> : null}
-				<div />
-			</InputWrapper>
-			{error && (
-				<InputError
-					variants={animateError}
-					initial="start"
-					animate="end"
-					exit="end"
+	}: InputProps) => {
+		const maskedInput = useInputMask({
+			mask,
+			value,
+			defaultValue,
+			onChange,
+		});
+
+		return (
+			<InputBlockWrapper>
+				<InputWrapper
+					className={className}
+					$disabled={disabled}
+					$success={success}
+					$danger={!!error || danger}
+					htmlFor={name}
 				>
-					{error.message}
-				</InputError>
-			)}
-		</InputBlockWrapper>
-	),
-	(prev, next) => prev.value == next.value,
+					<input
+						name={name}
+						value={maskedInput.value}
+						defaultValue={maskedInput.defaultValue}
+						onChange={maskedInput.onChange}
+						onBlur={onBlur}
+						id={name}
+						disabled={disabled}
+						autoComplete="off"
+						aria-invalid={!!error || danger}
+						{...props}
+					/>
+					{icon ? <Icon icon={icon} /> : null}
+					<div />
+				</InputWrapper>
+				{error && (
+					<InputError
+						variants={animateError}
+						initial="start"
+						animate="end"
+						exit="end"
+					>
+						{error.message}
+					</InputError>
+				)}
+			</InputBlockWrapper>
+		);
+	},
 );
 
 export { InputUI };
