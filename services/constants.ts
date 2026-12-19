@@ -4,6 +4,8 @@ export const isProd = !isDev;
 
 export const baseName = '';
 
-export const prefixImages = baseName + '';
+const assetBasePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+export const prefixImages = baseName + assetBasePath;
 
 export const protocol = isDev ? 'http' : 'https';
