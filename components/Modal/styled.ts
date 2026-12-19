@@ -64,8 +64,9 @@ export const ModalWindow = styled(motion.div)<ModalWindowTypes>`
 			margin: 0;
 			border-radius: 0;
 			display: flex;
-			align-items: flex-start;
-			justify-content: center;
+			flex-direction: column;
+			align-items: center;
+			justify-content: start;
 		`}
 
 	${(props) =>

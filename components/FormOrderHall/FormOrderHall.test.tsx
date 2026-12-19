@@ -1,4 +1,3 @@
-import { Mock } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -6,13 +5,7 @@ import { customRender } from '@/services/test-utils';
 import { FormOrderHall } from './index';
 import { getTodayDate } from '@/services/getTodayDate';
 
-global.fetch = vi.fn();
-
 describe('FormOrderHall', () => {
-	beforeEach(() => {
-		vi.clearAllMocks();
-	});
-
 	it('рендерится со всеми полями формы', async () => {
 		customRender(<FormOrderHall name="big-hall" />);
 		await waitFor(() => {
@@ -162,16 +155,9 @@ describe('FormOrderHall', () => {
 		});
 	});
 
-	it('отправляет форму с данными зала', async () => {
+	it('показывает сообщение об успехе после отправки без сетевого запроса', async () => {
 		const user = userEvent.setup();
-		(global.fetch as Mock).mockResolvedValueOnce({
-			ok: true,
-			json: async () => ({}),
-		});
-
-		customRender(
-			<FormOrderHall name="big-hall" fetchUrl="/api/send-hall-request" />,
-		);
+		customRender(<FormOrderHall name="big-hall" fetchUrl="/api/send-hall-request" />);
 
 		await user.type(screen.getByPlaceholderText('Имя *'), 'Иван');
 		await user.type(
@@ -197,122 +183,7 @@ describe('FormOrderHall', () => {
 		await user.click(submitButton);
 
 		await waitFor(() => {
-			expect(global.fetch).toHaveBeenCalledWith(
-				'/api/send-hall-request',
-				{
-					method: 'POST',
-					headers: {
-						'Content-Type': 'application/json',
-					},
-					body: expect.stringContaining('"phone":"79991234567"'),
-				},
-			);
+			expect(screen.getByText(/тестовый заказ принят/i)).toBeInTheDocument();
 		});
-	});
-
-	// it('показывает сообщение об успехе после успешной отправки', async () => {
-	// 	const user = userEvent.setup();
-	// 	(global.fetch as Mock).mockResolvedValueOnce({
-	// 		ok: true,
-	// 		json: async () => ({}),
-	// 	});
-
-	// 	customRender(<FormOrderHall name="big-hall" fetchUrl="/api/test" />);
-
-	// 	await user.type(screen.getByPlaceholderText('Имя *'), 'Иван');
-	// 	await user.type(screen.getByPlaceholderText('Телефон *'), '1234567890');
-	// 	await user.type(
-	// 		screen.getByPlaceholderText('Электронная почта'),
-	// 		'test@example.com',
-	// 	);
-
-	// 	const toggleButton = screen.getByTestId('select-toggle-button');
-	// 	await user.click(toggleButton);
-	// 	await waitFor(() => {
-	// 		expect(screen.getByText('Свадьба')).toBeInTheDocument();
-	// 	});
-	// 	await user.click(screen.getByText('Свадьба'));
-
-	// 	await user.type(screen.getByPlaceholderText('Дата *'), getTodayDate());
-	// 	await user.type(screen.getByPlaceholderText('Кол-во гостей *'), '50');
-
-	// 	const submitButton = screen.getByRole('button', { name: /отправить/i });
-	// 	await user.click(submitButton);
-
-	// 	await waitFor(() => {
-	// 		expect(screen.getByText(/спасибо/i)).toBeInTheDocument();
-	// 	});
-	// });
-
-	it('показывает сообщение об ошибке при неудачной отправке', async () => {
-		const user = userEvent.setup();
-		const errorMessage = 'Ошибка сети';
-		(global.fetch as Mock).mockRejectedValueOnce(new Error(errorMessage));
-
-		customRender(<FormOrderHall name="big-hall" fetchUrl="/api/test" />);
-
-		await user.type(screen.getByPlaceholderText('Имя *'), 'Иван');
-		await user.type(screen.getByPlaceholderText('Телефон *'), '1234567890');
-		await user.type(
-			screen.getByPlaceholderText('Электронная почта'),
-			'test@example.com',
-		);
-
-		const toggleButton = screen.getByTestId('select-toggle-button');
-		await user.click(toggleButton);
-		await waitFor(() => {
-			expect(screen.getByText('Свадьба')).toBeInTheDocument();
-		});
-		await user.click(screen.getByText('Свадьба'));
-
-		await user.type(screen.getByPlaceholderText('Дата *'), getTodayDate());
-		await user.type(screen.getByPlaceholderText('Кол-во гостей *'), '50');
-
-		const submitButton = screen.getByRole('button', { name: /отправить/i });
-		await user.click(submitButton);
-
-		await waitFor(
-			() => {
-				expect(screen.getByText(/ошибка сети/i)).toBeInTheDocument();
-			},
-			{ timeout: 3000 },
-		);
-	});
-
-	it('показывает ошибку при статусе ответа не ok', async () => {
-		const user = userEvent.setup();
-		(global.fetch as Mock).mockResolvedValueOnce({
-			ok: false,
-			statusText: 'Bad Request',
-		});
-
-		customRender(<FormOrderHall name="big-hall" fetchUrl="/api/test" />);
-
-		await user.type(screen.getByPlaceholderText('Имя *'), 'Иван');
-		await user.type(screen.getByPlaceholderText('Телефон *'), '1234567890');
-		await user.type(
-			screen.getByPlaceholderText('Электронная почта'),
-			'test@example.com',
-		);
-
-		const toggleButton = screen.getByTestId('select-toggle-button');
-		await user.click(toggleButton);
-		await waitFor(() => {
-			expect(screen.getByText('Свадьба')).toBeInTheDocument();
-		});
-		await user.click(screen.getByText('Свадьба'));
-
-		await user.type(screen.getByPlaceholderText('Дата *'), getTodayDate());
-		await user.type(screen.getByPlaceholderText('Кол-во гостей *'), '50');
-
-		const submitButton = screen.getByRole('button', { name: /отправить/i });
-		await user.click(submitButton);
-
-		await waitFor(
-			() => {
-				expect(screen.getByText(/Данные не были отправлены./i)).toBeInTheDocument();
-			},
-			{ timeout: 3000 },
-		);
 	});
 });

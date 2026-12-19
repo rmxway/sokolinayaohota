@@ -5,7 +5,7 @@ import { SvgIcon } from './index';
 type SvgIconType = StoryObj<typeof SvgIcon>;
 
 const meta: Meta<typeof SvgIcon> = {
-	title: 'SvgIcon',
+	title: 'UI/SvgIcon',
 	component: SvgIcon,
 	args: {
 		color: 'secondary',

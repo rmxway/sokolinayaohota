@@ -54,19 +54,9 @@ export const FormOrderHall = memo(
 			};
 
 			try {
-				if (fetchUrl) {
-					const resp = await fetch(fetchUrl, {
-						method: 'POST',
-						headers: {
-							'Content-Type': 'application/json',
-						},
-						body: JSON.stringify(newData),
-					});
-
-					if (!resp.ok) {
-						throw new Error('Данные не были отправлены. Error: ' + resp.status);
-					}
-				}
+				// Временная заглушка до появления backend. Здесь будет fetch.
+				console.log('FormOrderHall data:', newData);
+				void fetchUrl;
 			} catch (e) {
 				setError((e as Error).message);
 			}
@@ -119,7 +109,7 @@ export const FormOrderHall = memo(
 							error={errors.date}
 						/>
 						<InputUI
-							type="text"
+							type="number"
 							placeholder="Кол-во гостей *"
 							{...register('countPeople')}
 							error={errors.countPeople}

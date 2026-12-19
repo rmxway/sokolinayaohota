@@ -8,7 +8,7 @@ import { Icon } from '.';
 type IconStoryType = StoryObj<typeof Icon>;
 
 const meta: Meta<typeof Icon> = {
-	title: 'Icon',
+	title: 'UI/Icon',
 	component: Icon,
 	args: {
 		icon: 'heart',

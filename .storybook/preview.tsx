@@ -3,9 +3,9 @@ import './fonts.scss';
 
 import type { Preview } from '@storybook/react-vite';
 import { ThemeProvider } from 'styled-components';
+import { MemoryRouter } from 'react-router';
 
 import { defaultTheme, GlobalStyles } from '../theme';
-import { MemoryRouter } from 'storybook/internal/router';
 
 const preview: Preview = {
 	tags: ['autodocs'],
