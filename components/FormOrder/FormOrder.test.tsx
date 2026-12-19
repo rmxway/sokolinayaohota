@@ -1,17 +1,10 @@
-import { Mock } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { customRender } from '@/services/test-utils';
 import { FormOrder } from './index';
 
-global.fetch = vi.fn();
-
 describe('FormOrder', () => {
-	beforeEach(() => {
-		vi.clearAllMocks();
-	});
-
 	it('рендерится с полями формы', async () => {
 		customRender(<FormOrder name="test-form" />);
 		await waitFor(() => {
@@ -32,76 +25,61 @@ describe('FormOrder', () => {
 		});
 	});
 
-	// it('показывает ошибку валидации для слишком короткого имени', async () => {
-	// 	const user = userEvent.setup();
-	// 	customRender(<FormOrder name="test-form" />);
+	it('показывает ошибку валидации для слишком короткого имени', async () => {
+		const user = userEvent.setup();
+		customRender(<FormOrder name="test-form" />);
 
-	// 	const nameInput = screen.getByPlaceholderText('Имя *');
-	// 	await user.type(nameInput, 'Аб');
-	// 	await user.tab();
+		const nameInput = screen.getByPlaceholderText('Имя *');
+		await user.type(nameInput, 'Аб');
+		await user.tab();
 
-	// 	await waitFor(() => {
-	// 		expect(screen.getByText('Очень короткое имя')).toBeInTheDocument();
-	// 	});
-	// });
+		await waitFor(() => {
+			expect(screen.getByText('Очень короткое имя')).toBeInTheDocument();
+		});
+	});
 
-	// it('показывает ошибку валидации для имени с цифрами', async () => {
-	// 	const user = userEvent.setup();
-	// 	customRender(<FormOrder name="test-form" />);
+	it('показывает ошибку валидации для имени с цифрами', async () => {
+		const user = userEvent.setup();
+		customRender(<FormOrder name="test-form" />);
 
-	// 	const nameInput = screen.getByPlaceholderText('Имя *');
-	// 	await user.type(nameInput, 'Иван123');
-	// 	await user.tab();
+		const nameInput = screen.getByPlaceholderText('Имя *');
+		await user.type(nameInput, 'Иван123');
+		await user.tab();
 
-	// 	await waitFor(() => {
-	// 		expect(
-	// 			screen.getByText('Не используйте цифры'),
-	// 		).toBeInTheDocument();
-	// 	});
-	// });
+		await waitFor(() => {
+			expect(screen.getByText('Имя должно быть корректным')).toBeInTheDocument();
+		});
+	});
 
-	// it('показывает ошибку валидации для телефона при пустом поле', async () => {
-	// 	const user = userEvent.setup();
-	// 	customRender(<FormOrder name="test-form" />);
+	it('показывает ошибку валидации для телефона при пустом поле', async () => {
+		const user = userEvent.setup();
+		customRender(<FormOrder name="test-form" />);
 
-	// 	const phoneInput = screen.getByPlaceholderText('Телефон *');
-	// 	await user.click(phoneInput);
-	// 	await user.tab();
+		const phoneInput = screen.getByPlaceholderText('Телефон *');
+		await user.click(phoneInput);
+		await user.tab();
 
-	// 	await waitFor(() => {
-	// 		expect(
-	// 			screen.getByText('Обязательно для заполнения'),
-	// 		).toBeInTheDocument();
-	// 	});
-	// });
+		await waitFor(() => {
+			expect(
+				screen.getByText('Обязательно для заполнения'),
+			).toBeInTheDocument();
+		});
+	});
 
-	// it('показывает ошибку валидации для неправильного формата телефона', async () => {
-	// 	const user = userEvent.setup();
-	// 	customRender(<FormOrder name="test-form" />);
+	// Формат телефона дополнительно проверяется в validationSchema.test.ts.
 
-	// 	const phoneInput = screen.getByPlaceholderText('Телефон *');
-	// 	await user.type(phoneInput, 'abc');
-	// 	await user.tab();
+	it('показывает ошибку валидации для неправильного email', async () => {
+		const user = userEvent.setup();
+		customRender(<FormOrder name="test-form" />);
 
-	// 	await waitFor(() => {
-	// 		expect(
-	// 			screen.getByText('Неправильный номер телефона'),
-	// 		).toBeInTheDocument();
-	// 	});
-	// });
+		const emailInput = screen.getByPlaceholderText('Электронная почта');
+		await user.type(emailInput, 'неправильный-email');
+		await user.tab();
 
-	// it('показывает ошибку валидации для неправильного email', async () => {
-	// 	const user = userEvent.setup();
-	// 	customRender(<FormOrder name="test-form" />);
-
-	// 	const emailInput = screen.getByPlaceholderText('Электронная почта');
-	// 	await user.type(emailInput, 'неправильный-email');
-	// 	await user.tab();
-
-	// 	await waitFor(() => {
-	// 		expect(screen.getByText('неправильный email')).toBeInTheDocument();
-	// 	});
-	// });
+		await waitFor(() => {
+			expect(screen.getByText('Email должен быть корректным')).toBeInTheDocument();
+		});
+	});
 
 	it('кнопка отправки enabled при валидных данных', async () => {
 		const user = userEvent.setup();
@@ -122,45 +100,8 @@ describe('FormOrder', () => {
 		});
 	});
 
-	it('отправляет форму с очищенным номером телефона', async () => {
+	it('показывает сообщение об успехе после отправки без сетевого запроса', async () => {
 		const user = userEvent.setup();
-		(global.fetch as Mock).mockResolvedValueOnce({
-			ok: true,
-			json: async () => ({}),
-		});
-
-		customRender(<FormOrder name="test-form" fetchUrl="/api/test" />);
-
-		await user.type(screen.getByPlaceholderText('Имя *'), 'Иван');
-		await user.type(
-			screen.getByPlaceholderText('Телефон *'),
-			'+7 (999) 123-45-67',
-		);
-		await user.type(
-			screen.getByPlaceholderText('Электронная почта'),
-			'test@example.com',
-		);
-
-		const submitButton = screen.getByRole('button', { name: /отправить/i });
-		await user.click(submitButton);
-
-		await waitFor(() => {
-			expect(global.fetch).toHaveBeenCalledWith('/api/test', {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json',
-				},
-				body: expect.stringContaining('"phone":"79991234567"'),
-			});
-		});
-	});
-
-	it('показывает сообщение об успехе после успешной отправки', async () => {
-		const user = userEvent.setup();
-		(global.fetch as Mock).mockResolvedValueOnce({
-			ok: true,
-			json: async () => ({}),
-		});
 
 		customRender(<FormOrder name="test-form" fetchUrl="/api/test" />);
 
@@ -175,48 +116,6 @@ describe('FormOrder', () => {
 		await user.click(submitButton);
 
 		await waitFor(() => {
-			expect(screen.getByText(/спасибо/i)).toBeInTheDocument();
-		});
-	});
-
-	it('показывает сообщение об ошибке при неудачной отправке', async () => {
-		const user = userEvent.setup();
-		const errorMessage = 'Ошибка сети';
-		(global.fetch as Mock).mockRejectedValueOnce(new Error(errorMessage));
-
-		customRender(<FormOrder name="test-form" fetchUrl="/api/test" />);
-
-		await user.type(screen.getByPlaceholderText('Имя *'), 'Иван');
-		await user.type(screen.getByPlaceholderText('Телефон *'), '1234567890');
-		await user.type(
-			screen.getByPlaceholderText('Электронная почта'),
-			'test@example.com',
-		);
-
-		const submitButton = screen.getByRole('button', { name: /отправить/i });
-		await user.click(submitButton);
-
-		await waitFor(() => {
-			expect(screen.getByText(errorMessage)).toBeInTheDocument();
-		});
-	});
-
-	it('не отправляет форму если fetchUrl не передан', async () => {
-		const user = userEvent.setup();
-		customRender(<FormOrder name="test-form" />);
-
-		await user.type(screen.getByPlaceholderText('Имя *'), 'Иван');
-		await user.type(screen.getByPlaceholderText('Телефон *'), '1234567890');
-		await user.type(
-			screen.getByPlaceholderText('Электронная почта'),
-			'test@example.com',
-		);
-
-		const submitButton = screen.getByRole('button', { name: /отправить/i });
-		await user.click(submitButton);
-
-		await waitFor(() => {
-			expect(global.fetch).not.toHaveBeenCalled();
 			expect(screen.getByText(/спасибо/i)).toBeInTheDocument();
 		});
 	});

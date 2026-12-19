@@ -42,19 +42,9 @@ export const FormOrder: FC<FormOrderProps> = ({ fetchUrl, name }) => {
 		};
 
 		try {
-			if (fetchUrl) {
-				const resp = await fetch(fetchUrl, {
-					method: 'POST',
-					headers: {
-						'Content-Type': 'application/json',
-					},
-					body: JSON.stringify(newData),
-				});
-
-				if (!resp.ok) {
-					throw new Error('Данные не были отправлены');
-				}
-			}
+			// Временная заглушка до появления backend. Здесь будет fetch.
+			console.log('FormOrder data:', newData);
+			void fetchUrl;
 		} catch (e) {
 			setError((e as Error).message);
 		}
