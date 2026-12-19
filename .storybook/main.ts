@@ -7,6 +7,7 @@ const config: StorybookConfig = {
 	framework: '@storybook/react-vite',
 	viteFinal: async (config) => {
 		const merged = mergeConfig(config, {
+			base: process.env.BASE_PATH || '/',
 			build: {
 				chunkSizeWarningLimit: 1500,
 				rolldownOptions: {
