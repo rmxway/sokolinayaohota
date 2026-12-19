@@ -49,6 +49,7 @@ export const Wrapper = styled(motion.label)`
 	position: relative;
 	padding: 30px;
 	width: 100%;
+	display: block;
 	background-color: #fff;
 	border-radius: ${theme.radius.block};
 	border: 1px solid ${theme.colors.gray.$3};

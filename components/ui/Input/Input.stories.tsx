@@ -5,7 +5,7 @@ import { InputUI } from '@/components/ui/Input';
 type Input = StoryObj<typeof InputUI>;
 
 const meta: Meta<typeof InputUI> = {
-	title: 'Input',
+	title: 'UI/Input',
 	component: InputUI,
 	args: {
 		name: 'default',

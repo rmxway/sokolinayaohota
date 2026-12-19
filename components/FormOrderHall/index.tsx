@@ -109,7 +109,7 @@ export const FormOrderHall = memo(
 							error={errors.date}
 						/>
 						<InputUI
-							type="text"
+							type="number"
 							placeholder="Кол-во гостей *"
 							{...register('countPeople')}
 							error={errors.countPeople}

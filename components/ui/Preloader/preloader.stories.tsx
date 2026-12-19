@@ -4,7 +4,7 @@ import { Preloader } from '@/components/ui/Preloader';
 import { defaultTheme as theme } from '@/theme';
 
 export default {
-	title: 'Preloader',
+	title: 'Feedback/Preloader',
 	component: Preloader,
 	args: {
 		light: false,

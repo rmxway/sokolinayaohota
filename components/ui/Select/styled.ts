@@ -12,8 +12,8 @@ export const SelectWrapper = styled.div<{ $opened: boolean }>`
 
 	& > button {
 		position: absolute;
-		height: 64px;
 		width: 50px;
+		height: 100%;
 		right: 0;
 		top: 0;
 		z-index: 2;
@@ -22,6 +22,7 @@ export const SelectWrapper = styled.div<{ $opened: boolean }>`
 		.icofont:before {
 			display: block;
 			font-size: 0.85rem;
+			line-height: 100%;
 			transition: all 0.2s;
 			transform: rotate(90deg)
 				scale(${(props) => (props.$opened ? -1 : 1)}, 1);
@@ -30,7 +31,7 @@ export const SelectWrapper = styled.div<{ $opened: boolean }>`
 
 	ul {
 		position: absolute;
-		top: 52px;
+		top: 100%;
 		width: 100%;
 		z-index: 3;
 		list-style: none;
@@ -66,13 +67,7 @@ export const SelectWrapper = styled.div<{ $opened: boolean }>`
 	}
 
 	${media.lessThan('lg')`
-		& > button {
-			height: 40px;
-		}
-
 		ul { 
-			top: 40px; 
-
 			li button {
 				padding: 8px 16px;				
 			}
