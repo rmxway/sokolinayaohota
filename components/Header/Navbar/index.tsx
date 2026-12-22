@@ -17,6 +17,7 @@ import {
 	wrapperVariant,
 } from './styled';
 
+/** Адаптивная навигация с desktop-меню и мобильным overlay-меню. */
 export const Navbar = () => {
 	const { pathname } = useLocation();
 	const path = pathname || '';

@@ -11,17 +11,22 @@ import { validationSchema } from './validationSchema';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
+/** Настройки формы заявки на обратный звонок или бронирование. */
 type FormOrderProps = {
+	/** URL будущего backend-обработчика формы. */
 	fetchUrl?: string;
+	/** Уникальное имя формы, используемое в HTML и аналитике. */
 	name: string;
 };
 
+/** Данные основной формы заявки. */
 export interface FormData {
 	name: string;
 	phone: string;
 	email?: string;
 }
 
+/** Форма заявки с валидацией имени, телефона и электронной почты. */
 export const FormOrder: FC<FormOrderProps> = ({ fetchUrl, name }) => {
 	const {
 		register,

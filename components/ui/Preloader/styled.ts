@@ -2,17 +2,25 @@ import { styled } from 'styled-components';
 
 import { fadeIn } from '@/theme';
 
-export const Wrapper = styled.div<{ $absolute?: boolean; $nodelay?: boolean }>`
-	position: ${(props) => (props.$absolute ? 'absolute' : 'fixed')};
+export const Wrapper = styled.div<{
+	$variant?: 'page' | 'block';
+	$nodelay?: boolean;
+	$height?: string | number;
+	$minHeight?: string | number;
+}>`
+	position: ${(props) => (props.$variant === 'block' ? 'relative' : 'fixed')};
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	top: 0;
-	left: 0;
+	top: ${(props) => (props.$variant === 'block' ? 'auto' : '0')};
+	left: ${(props) => (props.$variant === 'block' ? 'auto' : '0')};
 	width: 100%;
-	height: 100%;
+	height: ${(props) =>
+		props.$variant === 'block' ? props.$height || 'auto' : '100%'};
+	min-height: ${(props) =>
+		props.$variant === 'block' ? props.$minHeight || '240px' : '100%'};
 	background-color: #ffffffcc;
-	z-index: 100;
+	z-index: ${(props) => (props.$variant === 'block' ? '1' : '100')};
 
 	opacity: 0;
 	${fadeIn}

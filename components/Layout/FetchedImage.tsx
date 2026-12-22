@@ -31,6 +31,7 @@ const ImageStyled = styled.img`
 	}
 `;
 
+/** Изображение с индикатором загрузки до события `onLoad`. */
 export const FetchedImage: FC<
 	JSX.IntrinsicElements['img'] & { light?: boolean }
 > = ({ className, light, ...props }) => {

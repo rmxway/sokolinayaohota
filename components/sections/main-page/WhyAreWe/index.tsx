@@ -7,11 +7,15 @@ import { Container, Grid, Title } from '@/components/Layout';
 
 import { IconWrapper, Item, ItemDescription, Wrapper } from './styled';
 
+/** Данные секции с причинами выбрать ресторан. */
 type WhyAreWeProps = {
+	/** Список преимуществ и описаний. */
 	data: AdvantageType[] | undefined;
+	/** Сообщение об ошибке получения данных. */
 	error?: string;
 };
 
+/** Секция с преимуществами ресторана. */
 export const WhyAreWe: FC<WhyAreWeProps> = ({ data, error }) => (
 	<Wrapper>
 		<Container $grid $direction="row" $gap={40}>

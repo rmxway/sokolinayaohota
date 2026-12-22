@@ -16,6 +16,7 @@ import { jsBreakpoints } from '@/theme';
 import { Banner, BannerImage, Header, Wrapper } from './styled';
 import bannerImage from '/assets/img/banner.jpg';
 
+/** Шапка сайта с логотипом, навигацией и формой заказа в модальном окне. */
 const HeaderBlock: FC = () => {
 	const [showHeader, setShowHeader] = useState(true);
 	const prevScrollY = useRef<number>(0);

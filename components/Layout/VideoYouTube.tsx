@@ -20,10 +20,13 @@ export const VideoYouTubeWrapper = styled.div`
 	}
 `;
 
+/** Параметры адаптивного YouTube-плеера. */
 type VideoYouTubeProps = {
+	/** URL встраиваемого видео. */
 	src: string;
 };
 
+/** Адаптивный iframe для воспроизведения видео с YouTube. */
 export const VideoYouTube: FC<VideoYouTubeProps> = ({ src }) => (
 	<VideoYouTubeWrapper>
 		<iframe

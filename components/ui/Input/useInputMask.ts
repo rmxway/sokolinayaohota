@@ -9,13 +9,19 @@ import {
 
 type InputValue = React.InputHTMLAttributes<HTMLInputElement>['value'];
 
+/** Параметры маскирования значения input. */
 interface UseInputMaskParams {
+	/** Маска: `9` — цифра, `a` — буква, `*` — буква или цифра. */
 	mask?: string;
+	/** Контролируемое значение поля. */
 	value?: InputValue;
+	/** Начальное значение неконтролируемого поля. */
 	defaultValue?: React.InputHTMLAttributes<HTMLInputElement>['defaultValue'];
+	/** Обработчик изменения исходного input. */
 	onChange?: React.ChangeEventHandler<HTMLInputElement>;
 }
 
+/** Возвращает замаскированное значение и обработчик изменения input. */
 export const useInputMask = ({
 	mask,
 	value,

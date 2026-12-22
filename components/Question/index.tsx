@@ -5,6 +5,7 @@ import { Grid, Title } from '@/components/Layout';
 
 import { Answer, PlusMinus, Wrapper } from './styled';
 
+/** Раскрывающийся элемент FAQ с анимированным ответом. */
 export const Question: FC<QuestionType> = ({ answer, question, id }) => {
 	const [checked, setChecked] = useState(false);
 

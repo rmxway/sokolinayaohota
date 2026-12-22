@@ -8,6 +8,7 @@ import { actions } from '@/store/actions';
 
 import { MainText, TextBlock, Wrapper } from './styled';
 
+/** Информационный баннер ресторана с переходом к бронированию. */
 export const PresentBanner: FC = () => {
 	const { dispatch } = useStore();
 

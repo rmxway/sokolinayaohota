@@ -5,13 +5,19 @@ import { ErrorMessage } from '@/components/ErrorMessage';
 import { Modal } from '@/components/Modal';
 import { Slider } from '@/components/Slider';
 
+/** Параметры модальной галереи изображений. */
 interface ModalGalleryProps {
+	/** Индекс изображения, которое нужно показать первым. */
 	currentId: number;
+	/** Управляет видимостью модального окна. */
 	show: boolean;
+	/** Изображения для слайдера. */
 	gallery: GalleryImageType[];
+	/** Закрывает модальную галерею. */
 	onClose: () => void;
 }
 
+/** Показывает галерею изображений в модальном окне. */
 export const ModalGallery: FC<ModalGalleryProps> = ({
 	currentId,
 	show,
