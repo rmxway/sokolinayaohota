@@ -12,11 +12,15 @@ import { FormProvider, SubmitHandler, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { getTodayDate } from '@/services/getTodayDate';
 
+/** Настройки формы бронирования конкретного зала. */
 type FormOrderProps = {
+	/** URL будущего backend-обработчика формы. */
 	fetchUrl?: string;
+	/** Название зала, которое будет добавлено в отправляемые данные. */
 	name: string;
 };
 
+/** Поля формы бронирования зала. */
 export interface FormHall {
 	name: string;
 	phone: string;
@@ -26,10 +30,12 @@ export interface FormHall {
 	countPeople: string;
 }
 
+/** Данные формы бронирования вместе с выбранным залом. */
 export interface DataHall extends FormHall {
 	hall: string;
 }
 
+/** Форма бронирования зала с выбором события, даты и количества гостей. */
 export const FormOrderHall = memo(
 	({ fetchUrl, name }: FormOrderProps) => {
 		const methods = useForm<FormHall>({
@@ -83,7 +89,7 @@ export const FormOrderHall = memo(
 						/>
 						<InputUI
 							type="tel"
-							mask='+7 (999) 999-99-99'
+							mask="+7 (999) 999-99-99"
 							placeholder="Телефон *"
 							{...register('phone')}
 							error={errors.phone}

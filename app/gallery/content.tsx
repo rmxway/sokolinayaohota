@@ -2,6 +2,7 @@ import { LayoutGroup } from 'framer-motion';
 import { lazy, Suspense, useCallback, useState } from 'react';
 
 import { GalleryImageType, ImageCategory } from '@/types/types';
+import ErrorBoundary from '@/components/ErrorBoundary';
 import { ErrorMessage } from '@/components/ErrorMessage';
 import {
 	Container,
@@ -139,15 +140,17 @@ export function GalleryContent({ loaderData }: Route.ComponentProps) {
 				</Container>
 			</WrapperGalleryPage>
 			{suspended && (
-				<Suspense key="GalleryPage" fallback={<PageLoader />}>
-					<ModalGallery
-						key={`modal-${selectedId}`}
-						show={open}
-						onClose={() => setOpen(false)}
-						gallery={filteredImages}
-						currentId={selectedId}
-					/>
-				</Suspense>
+				<ErrorBoundary message="Не удалось открыть галерею">
+					<Suspense key="GalleryPage" fallback={<PageLoader />}>
+						<ModalGallery
+							key={`modal-${selectedId}`}
+							show={open}
+							onClose={() => setOpen(false)}
+							gallery={filteredImages}
+							currentId={selectedId}
+						/>
+					</Suspense>
+				</ErrorBoundary>
 			)}
 		</>
 	);

@@ -11,6 +11,7 @@ export const Wrapper = styled.div`
 	padding: 120px 0 30px;
 	background-image: ${theme.colors.gradients.black()};
 	background-color: ${theme.colors.solid.secondary};
+	overflow: hidden;
 
 	color: white;
 	font-size: 1.25rem;
@@ -20,10 +21,18 @@ export const Wrapper = styled.div`
 		color: ${theme.colors.solid.primary};
 	}
 
+	${Flexbox} {
+		width: 100%;
+		flex-wrap: wrap;
+		margin: 0 auto;
+	}
+
 	.info-grid {
-		grid-template-columns: 380px 1fr;
-		gap: 20px;
-		align-items: center;
+		grid-template-columns: 1fr;
+		grid-auto-flow: row;
+		justify-content: center;
+		text-align: center;
+		max-width: 1000px;
 	}
 
 	${media.lessThan('md')`
@@ -31,10 +40,6 @@ export const Wrapper = styled.div`
 		.info-grid {
 			grid-template-columns: 1fr;
 			grid-auto-flow: row;
-		}
-
-		${Flexbox} {
-			align-items: center;
 		}
 		
 		${Container} {
@@ -45,7 +50,8 @@ export const Wrapper = styled.div`
 
 export const InfoBlock = styled.div`
 	text-align: left;
-	margin: 12px;
+	margin: 12px 0;
+	flex-basis: 50%;
 
 	& > div {
 		display: inline-grid;
@@ -70,8 +76,6 @@ export const InfoBlock = styled.div`
 	}
 
 	${media.lessThan('md')`
-		text-align: center;
-
 		& > div {
 			font-size: 22px;
 			line-height: 1.2;
@@ -80,6 +84,11 @@ export const InfoBlock = styled.div`
 		& > span, a {
 			font-size: 18px;
 		};
+	`}
+
+	${media.lessThan('xs')`
+		flex-basis: 100%;
+		text-align: center;
 	`}
 `;
 
@@ -95,28 +104,34 @@ export const Copyright = styled.div`
 
 export const MapWrapper = styled.div`
 	position: relative;
-	height: 480px;
-	width: 100%;
-	margin: 20px 0;
+	width: fit-content;
+	max-width: 100%;
+	height: auto;
+	overflow: hidden;
+	margin: 20px auto 0;
+	border-radius: ${theme.radius.block};
 
-	iframe {
-		height: 100%;
-		width: 100%;
-		filter: grayscale(1);
+	img {
+		display: block;
+		width: 1000px;
+
+		margin-left: 50%;
+		transform: translate(-50%, 0%);
+		pointer-events: none;
 	}
 
 	${media.lessThan('md')`
-		height: 350px;
+		img {
+			width: auto;
+			height: 400px;
+		}
 	`}
-`;
 
-export const Map = styled.img`
-	object-fit: cover;
-	object-position: center;
-	border-radius: ${theme.radius.block};
-	box-shadow:
-		${theme.layout.shadow.basic}, ${theme.layout.shadow.big},
-		${theme.layout.shadow.big};
+	${media.lessThan('xs')`
+		img {
+			height: 450px;
+		}
+	`}
 `;
 
 export default Wrapper;

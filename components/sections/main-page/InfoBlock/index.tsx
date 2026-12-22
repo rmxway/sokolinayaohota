@@ -3,6 +3,7 @@ import { Container } from '@/components/Layout';
 import { InfoItem } from './InfoItem';
 import { InfoBlockWrapper } from './styled';
 
+/** Краткий блок контактной информации на главной странице. */
 export const InfoBlock = () => (
 	<InfoBlockWrapper>
 		<Container $grid>

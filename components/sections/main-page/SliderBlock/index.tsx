@@ -21,11 +21,15 @@ import {
 	Wrapper,
 } from './styled';
 
+/** Данные главного слайдера залов. */
 type SliderBlockProps = {
+	/** Залы для слайдов. */
 	data: HallType[] | undefined;
+	/** Сообщение об ошибке получения данных. */
 	error?: string;
 };
 
+/** Главный слайдер залов с преимуществами и переходом на страницу зала. */
 export const SliderBlock: FC<SliderBlockProps> = memo(({ data, error }) => {
 	const [slideIndex, setSlideIndex] = useState<number>(0);
 	const [isLoaded, setLoaded] = useState(false);

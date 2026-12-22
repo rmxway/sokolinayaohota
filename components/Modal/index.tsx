@@ -21,11 +21,17 @@ import {
 } from './styled';
 
 export interface ModalProps {
+	/** Заголовок в верхней части модального окна. */
 	header?: string;
+	/** Управляет видимостью модального окна. */
 	show: boolean;
+	/** Растягивает содержимое модального окна на доступную высоту. */
 	fullscreen?: boolean;
+	/** Включает стили для галереи и её прокрутки. */
 	gallery?: boolean;
+	/** Вызывается при клике по overlay, кнопке закрытия или Escape. */
 	onClose?: () => void;
+	/** Содержимое модального окна. */
 	children?: ReactNode;
 }
 
@@ -39,6 +45,7 @@ function useMounted() {
 	);
 }
 
+/** Доступное модальное окно с portal-рендерингом и блокировкой скролла страницы. */
 export const Modal: FC<ModalProps> = ({
 	header,
 	show,

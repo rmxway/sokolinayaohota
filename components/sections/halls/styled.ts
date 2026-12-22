@@ -142,7 +142,7 @@ export const RightBlock = styled.div`
 	grid-auto-flow: row;
 	grid-template-columns: 1fr;
 	bottom: 20px;
-	width: 500px;
+	width: 400px;
 
 	${media.lessThan('xl')`
 		position: relative;		
@@ -184,7 +184,7 @@ const CommonStyles = css`
 
 export const HallAdvantages = styled.div`
 	position: relative;
-	padding: 40px;
+	padding: 24px;
 	width: 100%;
 	background-image: ${theme.colors.gradients.golden('-45deg')};
 	border-radius: ${theme.radius.block};
@@ -226,7 +226,7 @@ export const HallAdvantages = styled.div`
 
 export const PhoneBlock = styled.div`
 	position: relative;
-	padding: 40px;
+	padding: 24px;
 	width: 100%;
 	border-radius: ${theme.radius.block};
 	background-image: ${theme.colors.gradients.black2('180deg')};

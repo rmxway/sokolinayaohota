@@ -6,6 +6,7 @@ import { defaultTheme as theme } from '@/theme';
 interface IconType {
 	/** Select tag of component */
 	as?: ElementType;
+	/** Разрешает pointer events для иконки, используемой как интерактивный элемент. */
 	active?: boolean;
 	/** Select icon */
 	icon: keyof typeof icofont;
@@ -13,9 +14,11 @@ interface IconType {
 	color?: keyof typeof theme.colors.solid;
 	/** Size icon in pixels */
 	size?: number;
+	/** Дополнительный CSS-класс. */
 	className?: string;
 }
 
+/** Отображает иконку из зарегистрированного Icofont-шрифта. */
 const Icon: FC<IconType> = ({
 	as: Tag = 'i',
 	active,

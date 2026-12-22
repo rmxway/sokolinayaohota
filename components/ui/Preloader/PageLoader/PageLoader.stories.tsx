@@ -16,7 +16,6 @@ export const Default: Story = {
 	parameters: { layout: 'fullscreen' },
 };
 
-export const Absolute: Story = {
-	args: { absolute: true, noDelay: true },
-	parameters: { layout: 'fullscreen' },
+export const Block: Story = {
+	args: { variant: 'block', minHeight: '320px', noDelay: true },
 };

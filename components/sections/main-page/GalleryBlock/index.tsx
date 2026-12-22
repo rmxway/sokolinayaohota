@@ -16,11 +16,15 @@ import { useBreakpointChange } from '@/hooks';
 
 const ModalGallery = lazy(() => import('@/components/ModalGallery'));
 
+/** Данные для галереи на главной странице. */
 type GalleryBlockProps = {
+	/** Изображения для сетки или мобильного слайдера. */
 	data: GalleryImageType[] | undefined;
+	/** Сообщение для состояния отсутствующих данных. */
 	error?: string;
 };
 
+/** Превью галереи с адаптивным отображением и модальным просмотром. */
 export const GalleryBlock: FC<GalleryBlockProps> = ({ data, error }) => {
 	const [selectedId, setSelectedId] = useState<number>(1);
 	const [isOpen, setOpen] = useState(false);

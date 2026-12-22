@@ -6,11 +6,12 @@ import { apiUrl } from '@/services/variable';
 
 import { Discount, Wrapper } from './styled';
 
+/** Баннер с предложением скидки и формой заявки. */
 export const DiscountBlock = () => (
 	<Wrapper>
 		<Container $grid $direction="column" $gap={10} $center>
 			<Grid $align="center" $justify="center" $direction="row">
-				<Title $color="white" $family='header'>
+				<Title $color="white" $family="header">
 					Оставьте заявку
 					<br />
 					прямо сейчас и получите

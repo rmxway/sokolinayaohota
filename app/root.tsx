@@ -15,6 +15,9 @@ import { defaultTheme, GlobalStyles } from '@/theme';
 import HeaderBlock from '@/components/Header';
 import { Flexbox } from '@/components/Layout';
 import { FooterBlock } from '@/components/Footer';
+import { ErrorMessage } from '@/components/ErrorMessage';
+import { ButtonUI } from '@/components/ui';
+import { Link } from 'react-router';
 
 import '@/src/assets/fonts/icofont/icofont.scss';
 
@@ -84,30 +87,29 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-	let message = 'Oops!';
-	let details = 'An unexpected error occurred.';
-	let stack: string | undefined;
+	let message = 'Произошла ошибка';
+	let details = 'Не удалось загрузить страницу.';
 
 	if (isRouteErrorResponse(error)) {
-		message = error.status === 404 ? '404' : 'Error';
-		// 	details =
-		// 		error.status === 404
-		// 			? 'The requested page could not be found.'
-		// 			: error.statusText || details;
-		// } else if (import.meta.env.DEV && error && error instanceof Error) {
-		// 	details = error.message;
-		// 	stack = error.stack;
+		message =
+			error.status === 404 ? 'Страница не найдена' : 'Ошибка загрузки';
+		details = error.statusText || details;
+	} else if (error instanceof Error && import.meta.env.DEV) {
+		details = error.message;
 	}
 
 	return (
-		<main className="pt-16 p-4 container mx-auto">
-			<h1>{message}</h1>
-			<p>{details}</p>
-			{stack && (
-				<pre className="w-full p-4 overflow-x-auto">
-					<code>{stack}</code>
-				</pre>
-			)}
+		<main>
+			<ErrorMessage
+				message={`${message}: ${details}`}
+				action={
+					<Link to="/">
+						<ButtonUI $primary type="button">
+							На главную
+						</ButtonUI>
+					</Link>
+				}
+			/>
 		</main>
 	);
 }

@@ -13,6 +13,7 @@ import {
 } from './styled';
 import { Advantages } from '@/components/Advantages';
 
+/** Страница выбранного банкетного зала с описанием, галереей и формой заказа. */
 export const HallsPage: FC<PropsWithChildren<HallType>> = ({
 	advantages,
 	pluses,
@@ -45,6 +46,10 @@ export const HallsPage: FC<PropsWithChildren<HallType>> = ({
 		<RightBlock>
 			<HallAdvantages>
 				<Icon icon="star" />
+				<Title $size="24px" as="div" $family="header">
+					Преимущества зала
+				</Title>
+				<br />
 				{pluses.length ? (
 					<ul>
 						{pluses.map((plus) => (

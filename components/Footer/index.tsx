@@ -24,7 +24,7 @@ export const FooterBlock = ({ additionalLayer }: ContactsProps) => {
 				</Title>
 				{additionalLayer}
 				<Grid $w100 $gap={0} className="info-grid">
-					<Flexbox $direction="column">
+					<Flexbox $direction="row">
 						<InfoBlock>
 							<div>
 								<Icon icon="mail" /> E-mail:
@@ -58,17 +58,7 @@ export const FooterBlock = ({ additionalLayer }: ContactsProps) => {
 						</InfoBlock>
 					</Flexbox>
 					<MapWrapper>
-						<iframe
-							src="https://yandex.ru/map-widget/v1/?indoorLevel=2&ll=37.678340%2C55.793123&mode=poi&oid=1005873256&ol=biz&z=17.47"
-							width="100%"
-							height="500"
-							title="yandexMaps"
-							allowFullScreen
-							style={{
-								position: 'relative',
-								borderRadius: '20px',
-							}}
-						/>
+						<img src="/assets/img/sokolinnaya_map_optimized.jpg" alt="map" />
 					</MapWrapper>
 				</Grid>
 

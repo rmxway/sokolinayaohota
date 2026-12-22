@@ -20,15 +20,23 @@ import {
 	ThumbnailsStyle,
 } from './styled';
 
+/** Настройки универсального слайдера изображений. */
 type SliderProps = {
+	/** Изображения для основного слайдера и миниатюр. */
 	images: GalleryImageType[];
+	/** Индекс начального изображения. */
 	initialSlide?: number;
+	/** Показывать стрелки навигации. */
 	controls?: boolean;
+	/** Показывать слайдер миниатюр. */
 	thumbs?: boolean;
+	/** Использовать компактные стили для модального окна. */
 	isModal?: boolean;
+	/** Количество миниатюр на desktop-ширине. */
 	countThumbsPerView?: number;
 };
 
+/** Слайдер изображений с опциональными контролами и миниатюрами. */
 export const Slider: FC<SliderProps> = memo(
 	({
 		images,
